@@ -1,0 +1,47 @@
+.qaLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(225px, 28%);
+  gap: 20px;
+  align-items: start;
+}
+.qa fieldset {
+  display: grid;
+  min-width: 0;
+  gap: 16px;
+  padding: 0;
+  border: 0;
+}
+.qa fieldset > .primary {
+  justify-self: start;
+}
+.qaAnswer {
+  white-space: pre-wrap;
+  line-height: 1.9;
+  color: #1c3932;
+}
+.qaSource {
+  display: grid;
+  gap: 6px;
+  padding: 14px 18px;
+  margin: 10px 0;
+  background: #f3f8f5;
+  border-left: 3px solid #579b84;
+}
+.qaSource span {
+  font-weight: 400;
+  color: #36534b;
+  white-space: pre-wrap;
+}
+.qa .qaHistory {
+  width: 100%;
+  text-align: left;
+  justify-content: start;
+  margin: 6px 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 760px) {
+  .qaLayout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

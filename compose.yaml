@@ -1,0 +1,16 @@
+services:
+  classroom:
+    build: .
+    ports:
+      - "127.0.0.1:18732:18731"
+    volumes:
+      - classroom-data:/data
+    read_only: true
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,size=128m
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    mem_limit: 768m
+volumes:
+  classroom-data:

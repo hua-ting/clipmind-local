@@ -1,0 +1,495 @@
+.learn {
+  min-height: 100vh;
+}
+.learnSearch,
+.catalogHead,
+.categories,
+.cardCopy > div,
+.learnActions,
+.resume > div {
+  display: flex;
+  align-items: center;
+}
+.learnHero h1 {
+  font-size: clamp(32px, 3.5vw, 48px);
+  letter-spacing: 0;
+  line-height: 1.25;
+}
+.learnHero p {
+  margin: 12px 0 26px;
+  color: #43665a;
+  font-size: 16px;
+}
+.learnSearch {
+  background: white;
+  box-shadow: 0 5px 20px #15543c0b;
+  border-radius: 16px;
+  gap: 12px;
+  padding: 8px 9px 8px 19px;
+  color: #71887d;
+}
+.learnSearch input {
+  min-width: 0;
+  cursor: text;
+  flex: 1;
+  outline: 0;
+  color: #142e25;
+}
+.learnSearch:focus-within {
+  outline: 2px solid var(--green);
+}
+.learnSearch svg {
+  width: 20px;
+  height: 20px;
+}
+.learnSearch button:last-child {
+  background: var(--green);
+  border-radius: 11px;
+  color: white;
+  padding: 11px;
+}
+.catalogHead {
+  justify-content: space-between;
+  margin: 30px 0 18px;
+}
+.learn h2 {
+  font-size: 24px;
+  letter-spacing: -0.7px;
+}
+.catalogHead small {
+  font-size: 13px;
+  font-weight: 400;
+  margin-left: 14px;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+.catalogHead select {
+  font-size: 14px;
+  color: #48645a;
+  padding: 5px;
+}
+.categories {
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+.categories button {
+  padding: 8px 19px;
+  border-radius: 24px;
+  font-size: 14px;
+  color: #41584e;
+  background: #edf1ec;
+  gap: 6px;
+}
+.categories button:hover {
+  background: var(--mint);
+}
+.categories button.selected {
+  background: var(--green);
+  color: #fff;
+}
+.catalogGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+.courseCard,
+.reader,
+.syllabus aside,
+.overview,
+.resume button {
+  background: white;
+  border: 1px solid #e2e9e2;
+  border-radius: 18px;
+  overflow: hidden;
+}
+.courseCard {
+  position: relative;
+  transition: 0.2s;
+  box-shadow: 0 4px 15px #182e2104;
+}
+.courseCard:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px #18352512;
+}
+.courseOpen {
+  display: block;
+  text-align: left;
+  width: 100%;
+}
+img.courseArt {
+  object-fit: cover;
+  flex-shrink: 0;
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.courseOpen .courseArt {
+  aspect-ratio: 1.85;
+}
+.cardCopy {
+  padding: 16px 18px 20px;
+}
+.cardCopy small,
+.overview small,
+.reader small {
+  font-size: 13px;
+  color: var(--green);
+  font-weight: 600;
+}
+.cardCopy h3 {
+  display: block;
+  line-height: 1.48;
+  font-size: 17px;
+  letter-spacing: -0.45px;
+  margin: 5px 0 13px;
+  min-height: 2.96em;
+  text-wrap: pretty;
+}
+.cardCopy > div {
+  gap: 6px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.cardCopy svg {
+  width: 15px;
+}
+.cardCopy i {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #a5b4aa;
+  margin: 0 3px;
+}
+.cardCopy span {
+  margin-left: auto;
+  color: var(--green);
+  font-weight: 600;
+}
+.saveCourse {
+  display: grid;
+  place-items: center;
+  background: #ffffffed;
+  border-radius: 50%;
+  height: 34px;
+  width: 34px;
+  box-shadow: 0 2px 7px #22342914;
+}
+.courseCard .saveCourse {
+  position: absolute;
+  right: 13px;
+  top: 13px;
+}
+.saveCourse.marked {
+  color: #047452;
+  background: #eaffef;
+}
+.saveCourse svg {
+  width: 18px;
+  height: 18px;
+}
+.learn progress {
+  width: 100%;
+  height: 6px;
+  border: none;
+  accent-color: var(--green);
+  margin-top: 12px;
+  border-radius: 20px;
+  overflow: hidden;
+  display: block;
+}
+.learn progress::-webkit-progress-bar {
+  background: #e8eee8;
+}
+.learn progress::-webkit-progress-value {
+  background: var(--green);
+}
+.learn footer {
+  padding: 30px 0;
+  margin: 20px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+.shelfTitle {
+  margin: 44px 0 34px;
+}
+.resume {
+  margin-top: 26px;
+}
+.resume > div {
+  margin-top: 12px;
+  gap: 16px;
+}
+.resume button {
+  padding: 12px;
+  text-align: left;
+  flex: 1;
+  max-width: 600px;
+  gap: 16px;
+  font-weight: 600;
+}
+.resume .courseArt {
+  width: 105px;
+  border-radius: 10px;
+}
+.resume small {
+  display: block;
+  color: var(--muted);
+  font-weight: 400;
+  margin-top: 5px;
+}
+.resume button > svg:last-child {
+  margin: 0 12px 0 auto;
+  color: var(--green);
+}
+.backLearn {
+  margin: 24px 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+.overview {
+  display: grid;
+  grid-template-columns: 39% 1fr;
+  align-items: center;
+}
+.overview > div {
+  padding: 28px 7%;
+}
+.coursePage h1 {
+  font-size: clamp(23px, 2.55vw, 36px);
+  margin: 10px 0;
+  line-height: 1.5;
+}
+.overview .courseArt {
+  height: 100%;
+}
+.learnActions {
+  gap: 20px;
+  margin-top: 24px;
+}
+.learnActions .saveCourse {
+  border: 1px solid var(--line);
+  height: 42px;
+  width: 42px;
+}
+.syllabus {
+  display: grid;
+  grid-template-columns: minmax(270px, 30%) minmax(0, 1fr);
+  gap: 26px;
+  margin-top: 24px;
+  align-items: start;
+}
+.syllabus.wide {
+  display: block;
+}
+.syllabus aside,
+.reader {
+  padding: 28px;
+}
+.syllabus aside h2 {
+  font-size: 20px;
+}
+.syllabus aside button {
+  width: 100%;
+  padding: 16px 10px;
+  text-align: left;
+  border-bottom: 1px solid #edf1ed;
+}
+.syllabus aside button:last-child {
+  border: none;
+}
+.syllabus .chosen,
+.correct,
+.case {
+  background: #eaf6ec;
+  color: var(--green);
+  border-radius: 12px;
+}
+.syllabus aside b,
+.syllabus aside svg {
+  color: var(--green);
+}
+.syllabus aside svg:last-child {
+  margin-left: auto;
+}
+.syllabus aside progress {
+  margin-bottom: 20px;
+}
+.reader {
+  padding: clamp(22px, 4vw, 56px);
+}
+.reader p {
+  font-size: 17px;
+  line-height: 2;
+  color: #384f47;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.case {
+  margin: 24px 0;
+  padding: 20px 26px;
+}
+.case p {
+  margin-bottom: 0;
+}
+.reader .learnActions {
+  justify-content: flex-end;
+}
+.answer {
+  padding: 14px 20px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  text-align: left;
+  width: 100%;
+  margin: 16px 0;
+  overflow-wrap: anywhere;
+  display: block;
+}
+.answer:hover {
+  border-color: var(--green);
+}
+.wrong {
+  background: #fff2e9;
+  color: #964a19;
+}
+.noCourse {
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+  padding: 65px 0;
+  text-align: center;
+}
+.noCourse > svg {
+  width: 42px;
+  height: 42px;
+  color: var(--green);
+}
+@media (max-width: 1100px) {
+  .catalogGrid {
+    gap: 16px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 850px) {
+  .catalogGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .learnHero p {
+    font-size: 14px;
+  }
+  .resume > div {
+    display: grid;
+  }
+  .resume button {
+    max-width: none;
+  }
+}
+@media (max-width: 760px) {
+  .learnSearch {
+    gap: 6px;
+    padding: 6px 6px 6px 12px;
+    font-size: 13px;
+  }
+  .learnSearch button:last-child {
+    padding: 8px;
+  }
+  .categories {
+    gap: 8px;
+  }
+  .categories button {
+    font-size: 13px;
+    padding: 7px 12px;
+  }
+  .overview,
+  .syllabus {
+    display: block;
+  }
+  .syllabus:not(.wide) {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+  .overview .courseArt {
+    height: auto;
+  }
+  .coursePage .reader p {
+    font-size: 15px;
+  }
+  .learn h2 {
+    font-size: 20px;
+  }
+}
+@media (max-width: 580px) {
+  .learnHero h1 {
+    font-size: 28px;
+  }
+  .learnHero p {
+    margin: 8px 0 15px;
+    font-size: 13px;
+  }
+  .catalogGrid {
+    gap: 13px;
+  }
+  .cardCopy {
+    padding: 10px;
+  }
+  .cardCopy h3 {
+    font-size: 14px;
+    min-height: 4.44em;
+    margin: 4px 0;
+  }
+  .cardCopy > div,
+  .cardCopy small {
+    font-size: 11px;
+    gap: 3px;
+  }
+  .cardCopy > div svg {
+    display: none;
+  }
+  .cardCopy i {
+    margin: 0;
+  }
+  .courseCard .saveCourse {
+    width: 28px;
+    height: 28px;
+    right: 6px;
+    top: 6px;
+  }
+  .saveCourse svg {
+    width: 15px;
+  }
+  .courseCard {
+    border-radius: 12px;
+  }
+  .catalogHead {
+    margin-top: 22px;
+  }
+  .resume button {
+    font-size: 14px;
+    gap: 10px;
+  }
+  .resume .courseArt {
+    width: 72px;
+  }
+  .resume button > svg:last-child {
+    margin-right: 0;
+  }
+}
+@media (max-width: 355px) {
+  .catalogGrid {
+    grid-template-columns: 1fr;
+  }
+  .cardCopy h3 {
+    min-height: 0;
+  }
+}
+@media (min-width: 1101px) {
+  .cardCopy h3 {
+    min-height: 1.48em;
+  }
+}
+@media (max-width: 580px) {
+  .cardCopy h3 {
+    min-height: 2.96em;
+  }
+}

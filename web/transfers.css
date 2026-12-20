@@ -1,0 +1,160 @@
+.app .transferIntro {
+  --crop: 54%;
+  position: relative;
+  margin-bottom: 22px;
+  padding: clamp(24px, 3vw, 42px);
+  background-image:
+    linear-gradient(90deg, #17172ced, #26193099 52%, #140d200d), var(--night);
+}
+.app .transferIntro h1 {
+  margin: 6px 0 8px;
+  font: 650 clamp(30px, 3vw, 44px)/1.4 var(--display);
+}
+.app .transferIntro p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.9;
+}
+.app .transferIntro p:first-child {
+  letter-spacing: 0.18em;
+  font-weight: 600;
+}
+.app .transferIntro button {
+  gap: 8px;
+  margin-top: 18px;
+  background: var(--sun);
+  color: #142f29;
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 32px;
+}
+.app .transferIntro button:hover {
+  background: #ffe8a7;
+  color: #142f29;
+  transform: translateY(-2px);
+}
+.transferIntro svg,
+.transferList svg {
+  width: 18px;
+  height: 18px;
+}
+.transfer {
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  box-shadow: var(--lift);
+  margin-bottom: 18px;
+  border-radius: 18px;
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.transferStamp {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 56px;
+  border-radius: 6px 6px 0 0;
+  background: var(--mint);
+  color: var(--green);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 83%, 0 100%);
+  padding-bottom: 6px;
+}
+.transferInfo {
+  flex: 1;
+  min-width: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+.transferInfo h3 {
+  font: 650 18px/1.6 var(--display);
+  margin: 0 0 4px;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+}
+.transferInfo progress {
+  display: block;
+  margin: 10px 0 0;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.transferInfo progress::-webkit-progress-bar {
+  background: var(--mint);
+}
+.transferInfo progress::-webkit-progress-value {
+  background: var(--green);
+}
+.transferList p {
+  color: var(--seal);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.transferActions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.app .transferActions button,
+.transferPick {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  background: var(--mint);
+  color: var(--green);
+  padding: 9px 16px;
+  border-radius: 24px;
+  font-size: 14px;
+}
+.transferPick:focus-within {
+  outline: 3px solid var(--green);
+}
+.transferPick input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.app .transferActions .discardTransfer {
+  background: transparent;
+  color: var(--seal);
+}
+.app .transferActions button:hover,
+.transferPick:hover {
+  background: var(--green);
+  color: white;
+}
+.app .transferActions .discardTransfer:hover {
+  background: var(--seal);
+  color: white;
+}
+.noteTraffic {
+  font-size: 14px;
+  margin: 0 0 16px;
+  color: var(--muted);
+}
+@media (max-width: 700px) {
+  .app .transferIntro > * {
+    max-width: 100%;
+  }
+  .app .transferIntro {
+    background-image:
+      linear-gradient(90deg, #1d142fef, #24163380), var(--night);
+  }
+  .transfer {
+    padding: 16px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .transferStamp {
+    width: 34px;
+    height: 42px;
+  }
+  .transferActions {
+    width: 100%;
+    justify-content: end;
+  }
+}

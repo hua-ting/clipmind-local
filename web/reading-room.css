@@ -1,0 +1,572 @@
+/* Each page picks a plate. The banner and reading surfaces stay shared. */
+.learn[data-page="routes"],
+.learn[data-page="ask"],
+.learn[data-page="route-plaza"],
+.learn[data-page="my-routes"] {
+  --picture: var(--sea);
+  --crop: 46%;
+}
+.learn[data-page="packs"],
+.learn[data-page="recommendations"],
+.learn[data-page="saved"] {
+  --picture: var(--sunset);
+  --crop: 48%;
+}
+.app,
+.learn[data-page="mine"],
+.learn[data-page="review"] {
+  --picture: var(--night);
+  --crop: 48%;
+}
+.learn .wrap,
+.app .wrap {
+  max-width: 1216px;
+}
+.learn main.wrap {
+  margin-top: 28px;
+}
+.learn :is(.learnHero, .cmHero, .shelfTitle, .plazaHeading, .recommendHeading),
+.learn[data-page="my-routes"] .customHeading,
+.app .studioIntro {
+  background-color: #10392f;
+  background-image:
+    linear-gradient(90deg, #061718aa, #07131c6e 40%, transparent 76%),
+    var(--picture);
+  background-size: cover;
+  background-position: center var(--crop, 57%);
+  color: var(--sheet);
+  margin: 0 0 24px;
+  padding: clamp(28px, 4vw, 60px);
+  border-radius: 24px;
+  overflow: hidden;
+}
+.learn .learnHero > div {
+  width: min(51%, 530px);
+}
+.learn .learnHero h1 {
+  white-space: nowrap;
+  font-size: clamp(32px, 3.25vw, 46px);
+}
+.learn .cmHero > *,
+.app .studioIntro > * {
+  max-width: 54%;
+}
+.learn :is(.plazaHeading, .recommendHeading, .customHeading) > div,
+.learn .shelfTitle p {
+  max-width: 60%;
+}
+.learn :is(.shelfTitle, .recommendHeading, .plazaHeading) h1 {
+  font-size: clamp(30px, 3vw, 42px);
+}
+.learn
+  :is(.learnHero, .cmHero, .shelfTitle, .plazaHeading, .recommendHeading)
+  p,
+.app .studioIntro p,
+.learn[data-page="my-routes"] .customHeading p {
+  color: #fffdf5;
+}
+.learn .learnHero h1 span,
+.app .studioIntro h1 span,
+.learn .cmHero small,
+.app .studioIntro :is(a, p:first-child),
+.learn .cmHero .cmSpread a {
+  color: var(--sun);
+}
+.learn .learnHero p {
+  margin: 12px 0 24px;
+}
+.learn .learnSearch {
+  border-radius: 40px;
+  padding: 7px 8px 7px 24px;
+  background: var(--sheet);
+  gap: 10px;
+}
+.learnSearch button:last-child {
+  border-radius: 50%;
+}
+.learn .learnSearch:focus-within {
+  outline-color: var(--sun);
+  outline-offset: 3px;
+}
+.learn .cmHero .cmActions .primary {
+  margin-top: 0;
+}
+.learn .cmHero .primary,
+.learn :is(.plazaHeading, .recommendHeading) > :is(a, button),
+.learn[data-page="my-routes"] .customHeading > button {
+  border: 0;
+  border-radius: 28px;
+  text-decoration: none;
+  padding: 12px 22px;
+  background: var(--sun);
+  color: var(--ink);
+}
+.learn .cmHero .primary:hover,
+.learn :is(.plazaHeading, .recommendHeading) > :is(a, button):hover {
+  background: #ffe8a7;
+  color: var(--ink);
+  transform: translateY(-2px);
+}
+.learn .cmHero .cmActions a:not(.primary) {
+  background: #fffcf2f0;
+}
+.learn .cmHero progress::-webkit-progress-value {
+  background: var(--sun);
+}
+.learn .cmHero progress::-webkit-progress-bar {
+  background: #fffa;
+}
+:is(.learn, .app) .primary {
+  border-radius: 24px;
+  justify-content: center;
+}
+:is(.learn, .app) .primary:not(:disabled):hover {
+  box-shadow: 0 5px 14px #172e231c;
+  transform: translateY(-1px);
+}
+:is(.learn, .app) :is(button.primary, a.primary) {
+  text-decoration: none;
+}
+.learn .cmPanel .primary:focus-visible,
+.learn .cmHero :focus-visible,
+.studioIntro :focus-visible {
+  outline: 3px solid var(--sun);
+  outline-offset: 3px;
+}
+.learn
+  :is(
+    .courseCard,
+    .resume button,
+    .routeCard,
+    .reader,
+    .syllabus aside,
+    .overview,
+    .routeOverview,
+    .routeSteps li,
+    .plazaCard,
+    .recommendCard,
+    .customCard,
+    .cmTile,
+    .cmChapter,
+    .cmPanel,
+    .cmEmpty,
+    .cmLine,
+    .discoverRoutes,
+    .cmPaths > a,
+    .qaPreview .questionSample,
+    .reviewSummary,
+    .noCourse
+  ),
+.app :is(.panel, .task, .tile) {
+  background-color: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 3px 12px #3b332003;
+}
+.learn :is(.courseCard, .routeCard, .cmPaths > a, .cmTile, .discoverRoutes) {
+  transition:
+    box-shadow 0.35s var(--decel),
+    transform 0.5s var(--decel);
+}
+.learn
+  :is(.courseCard, .routeCard, .cmPaths > a, .cmTile, .discoverRoutes):hover {
+  box-shadow: var(--lift);
+  transform: translateY(-4px);
+  border-color: #cdd6c6;
+}
+.learn .cmPaths > a {
+  padding: 18px 20px;
+}
+.learn .cmPaths > a strong {
+  font: 700 17px var(--display);
+}
+.learn .cmPaths > a svg:first-child {
+  height: 44px;
+  width: 44px;
+  border-radius: 50%;
+  margin-left: -4px;
+}
+.learn .cmPaths > a:first-child svg:first-child {
+  background: #dfeaf9;
+  color: #204576;
+}
+.learn .cmPaths > a:nth-child(2) svg:first-child {
+  background: #e1eddb;
+  color: #2d6237;
+}
+.learn .cmPaths > a:last-child svg:first-child {
+  background: #ffeadb;
+  color: #9f3b1e;
+}
+.learn .cmPaths > a svg:last-child {
+  transition: transform 0.4s var(--decel);
+}
+.learn .cmPaths > a:hover svg:last-child {
+  transform: translateX(4px);
+}
+.learn .catalogHead h2,
+.routeGrid h2,
+.learn .resume h2,
+.learn .cmSpread > h2 {
+  display: flex;
+  align-items: center;
+}
+.learn :is(.catalogHead, .resume, .cmSpread) > h2:before {
+  content: "";
+  width: 8px;
+  height: 21px;
+  flex-shrink: 0;
+  background: var(--seal);
+  border-radius: 80% 16%;
+  transform: rotate(7deg);
+  margin-right: 10px;
+}
+.learn .categories button {
+  background: #eeeee5;
+  color: var(--muted);
+  font-size: 14px;
+  padding: 9px 18px;
+}
+.learn .categories button:not(.selected):hover {
+  background: var(--mint);
+  color: var(--green);
+}
+.learn .categories button.selected {
+  color: white;
+  background: var(--green);
+}
+.learn .saveCourse.marked {
+  color: var(--seal);
+  background: #fff0d0;
+}
+.learn #catalog {
+  scroll-margin-top: 28px;
+}
+.learn .catalogHead small {
+  font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+}
+.learn .cardCopy h3 {
+  font: 650 18px/1.5 var(--display);
+  letter-spacing: 0;
+  min-height: 3em;
+}
+.learn .cardCopy small {
+  color: var(--seal);
+}
+.learn .catalogGrid {
+  margin-bottom: 40px;
+}
+.catalogGrid .courseArt,
+.routeCard .courseArt {
+  aspect-ratio: 1.95;
+}
+.routeChoices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin: 0 0 28px;
+}
+.routeChoices .discoverRoutes {
+  padding: 20px 24px;
+  margin: 0;
+  align-items: center;
+}
+.discoverRoutes span {
+  color: var(--muted);
+}
+.routeCard h2,
+.learn .routeSteps h2,
+.reader h2 {
+  font-size: 20px;
+}
+.routeCard p {
+  font-size: 14px;
+  line-height: 1.75;
+}
+.learn .reader .case {
+  background: #f6f0dd;
+  color: #865226;
+}
+.learn .reader .case p {
+  color: #5c4b30;
+}
+.learn .reader .case strong,
+.learn .reader .case small {
+  color: #894e20;
+}
+.learn .reader p {
+  color: #304840;
+}
+.learn .reader h1 {
+  line-height: 1.46;
+}
+.learn .readerTop .backLearn {
+  margin: 0;
+}
+.learn .readerTop {
+  margin-bottom: 20px;
+}
+.learn .readerTop button:not(.backLearn) {
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+}
+.learn .syllabus aside button {
+  border-color: var(--line);
+}
+.learn .syllabus aside button.chosen {
+  background: var(--mint);
+}
+.learn .syllabus aside button:hover {
+  background: var(--paper);
+}
+.learn .cmPanel h2,
+.learn .cmTile h3,
+.learn .cmChapter h3 {
+  font-family: var(--display);
+}
+.learn .cmPill {
+  background: #f4edda;
+  color: #885222;
+  border-radius: 18px;
+}
+.learn .cmTile .cmActions :is(a, button) {
+  border-radius: 20px;
+}
+.learn :is(.cmGenerator, .cmTest, .cmChapter details, .qaSource),
+.app .tools {
+  background: #f3f5eb;
+  border-color: #d6e2d4;
+}
+.learn .cm input:not([type="checkbox"]),
+.learn .cm textarea,
+.learn .cm select,
+.learn .recommendForm input:not([type="checkbox"]),
+.app form {
+  border-color: #d3dbcf;
+}
+.qaPreview .questionSample {
+  max-width: 740px;
+}
+.qaPreview .questionSample > div:first-child {
+  gap: 10px;
+}
+.learn .qaPreview .questionSample button[aria-pressed="true"] {
+  background: #e5edf9;
+  color: #194675;
+  border-color: transparent;
+}
+.app .studioIntro {
+  margin-top: 28px;
+}
+.app .top {
+  min-height: 76px;
+}
+.app main > .heading h1 {
+  font-size: clamp(26px, 2.55vw, 40px);
+  line-height: 1.5;
+  margin: 12px 0;
+}
+.app .studioIntro a {
+  text-decoration: none;
+}
+.app .studioIntro a:hover {
+  text-decoration: underline;
+}
+@media (max-width: 1000px) {
+  .learn .learnHero > div {
+    width: 62%;
+  }
+  .learn .cmHero > *,
+  .app .studioIntro > * {
+    max-width: 69%;
+  }
+  .learn .cmPaths > a {
+    padding: 14px;
+  }
+  .routeChoices .discoverRoutes {
+    align-items: flex-start;
+    flex-direction: column-reverse;
+    gap: 4px;
+  }
+  .learn .cardCopy h3 {
+    font-size: 16px;
+  }
+  .routeChoices span {
+    font-size: 14px;
+  }
+}
+@media (max-width: 760px) {
+  .learn main.wrap,
+  .app .studioIntro {
+    margin-top: 16px;
+  }
+  .learn
+    :is(.learnHero, .cmHero, .shelfTitle, .plazaHeading, .recommendHeading),
+  .learn[data-page="my-routes"] .customHeading,
+  .app .studioIntro {
+    margin-bottom: 20px;
+    padding: 28px 24px;
+    border-radius: 18px;
+    background-position: 66% var(--crop, 58%);
+    background-image:
+      linear-gradient(80deg, #04191bef 0%, #071b23a6 53%, #0001), var(--picture);
+  }
+  .learn .learnHero > div {
+    width: min(440px, 100%);
+  }
+  .learn .cmHero > *,
+  .app .studioIntro > *,
+  .learn :is(.plazaHeading, .recommendHeading, .customHeading) > div,
+  .learn .shelfTitle p {
+    max-width: 100%;
+  }
+  .learn :is(.plazaHeading, .recommendHeading, .customHeading) {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .learn .learnHero h1 {
+    font-size: clamp(22px, 6.5vw, 32px);
+  }
+  .learn .learnHero p {
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 12px 0 16px;
+  }
+  .learn .learnSearch {
+    padding: 6px 6px 6px 16px;
+    gap: 8px;
+  }
+  .learn .learnSearch input {
+    width: 0;
+    font-size: 14px;
+  }
+  .learn .cmPaths {
+    gap: 10px;
+  }
+  .learn .cmPaths > a {
+    padding: 14px 18px;
+  }
+  .learn :is(.cmPaths > a strong, .cmPaths > a span) {
+    line-height: 1.65;
+  }
+  .learn .cmPaths > a strong {
+    font-size: 16px;
+  }
+  .learn .categories {
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .learn .categories button {
+    font-size: 13px;
+    padding: 8px 13px;
+  }
+  .learn .catalogHead {
+    margin: 24px 0 16px;
+  }
+  .learn .catalogHead h2,
+  .learn .resume h2 {
+    font-size: 21px;
+  }
+  .routeChoices {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .routeChoices .discoverRoutes {
+    padding: 14px 16px;
+  }
+  .learn .routeCard h2 {
+    font-size: 17px;
+  }
+  .learn .cardCopy h3 {
+    font:
+      600 15px/1.55 "Microsoft YaHei UI",
+      sans-serif;
+    margin: 5px 0 10px;
+    min-height: 3.1em;
+  }
+  .learn .reader p {
+    font-size: 16px;
+  }
+  .learn .reader {
+    padding: 24px 20px;
+  }
+  .learn .readerTop {
+    flex-wrap: wrap;
+  }
+  .learn .overview .courseArt {
+    height: auto;
+  }
+  .app .top {
+    padding: 12px 0 0;
+    gap: 10px;
+  }
+  .app .top nav {
+    gap: 10px;
+    justify-content: space-between;
+  }
+  .app .top nav button {
+    padding: 8px 4px;
+  }
+}
+@media (max-width: 480px) {
+  .learn
+    :is(.learnHero, .cmHero, .shelfTitle, .plazaHeading, .recommendHeading),
+  .learn[data-page="my-routes"] .customHeading,
+  .app .studioIntro {
+    padding: 26px 18px;
+    background-image:
+      linear-gradient(73deg, #061719e8 0%, #071b239c 68%, #091a221a),
+      var(--picture);
+  }
+  .learn .cmHero .cmActions {
+    gap: 8px;
+  }
+  .learn .cmHero .cmActions a {
+    font-size: 13px;
+    padding: 10px 12px;
+  }
+  .learn .cardCopy h3 {
+    font-size: 14px;
+  }
+  .learn .routeCard h2 {
+    font-size: 16px;
+  }
+  .learn .routeCard p {
+    min-height: 5.25em;
+  }
+  .learn .routeCard h2 {
+    min-height: 3.2em;
+  }
+  .learn .routeCard {
+    display: flex;
+    flex-direction: column;
+  }
+  .learn .routeCard > div {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .learn .routeCard span {
+    margin-top: auto;
+  }
+  .learn .routeCard span {
+    flex-wrap: wrap;
+    gap: 4px;
+    font-size: 13px;
+  }
+  .learn .saveCourse {
+    width: 32px;
+    height: 32px;
+  }
+  .learn .courseCard .courseArt {
+    aspect-ratio: 1.62;
+  }
+  .learn .cardCopy {
+    padding: 12px;
+  }
+  .learn .cardCopy > div {
+    flex-wrap: wrap;
+  }
+}

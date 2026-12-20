@@ -1,0 +1,110 @@
+.reviewPage .backLearn,
+.reviewPage .primary,
+.reviewActions,
+.reviewSummary,
+.lessonCard > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.reviewPage .backLearn,
+.reviewPage a,
+.lessonCard a {
+  color: var(--green);
+}
+.reviewPage a.primary {
+  color: white;
+  text-decoration: none;
+}
+.reviewSummary {
+  justify-content: space-between;
+}
+.reviewSummary,
+.reviewCard,
+.reviewCatalog a,
+.lessonCard {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px 20px;
+}
+.reviewCard h1 {
+  font-size: clamp(25px, 4vw, 38px);
+  margin-top: 8px;
+}
+.reviewCard .showAnswer {
+  margin-top: 22px;
+}
+.reviewCard .case {
+  margin: 18px 0;
+}
+.reviewActions {
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+.reviewActions button:not(.primary) {
+  color: var(--green);
+  font-weight: 600;
+}
+.reviewActions span {
+  color: var(--muted);
+}
+.reviewCatalogTitle {
+  margin: 24px 0 12px;
+}
+.reviewCatalog {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.reviewCatalog a {
+  display: grid;
+  gap: 6px;
+  text-decoration: none;
+}
+.reviewCatalog a:hover,
+.reviewCatalog a:focus-visible {
+  border-color: var(--green);
+}
+.reviewList {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.reviewList a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background: white;
+  padding: 11px 16px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  text-decoration: none;
+}
+.reviewList small {
+  text-align: right;
+  flex-shrink: 0;
+}
+.lessonCard {
+  margin: 18px 0 8px;
+}
+.lessonCard svg {
+  color: var(--green);
+}
+@media (max-width: 760px) {
+  .reviewCatalog {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 420px) {
+  .reviewCatalog {
+    grid-template-columns: 1fr;
+  }
+  .reviewList a {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 4px;
+  }
+}

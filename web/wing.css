@@ -1,0 +1,265 @@
+.learn .wingButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  white-space: nowrap;
+  color: var(--green);
+  font-weight: 600;
+  background: var(--mint);
+  font-size: 14px;
+  height: 39px;
+  padding: 3px 13px 3px 6px;
+  border-radius: 28px;
+  flex-shrink: 0;
+}
+.learn .wingArt {
+  width: 34px;
+  height: 33px;
+  flex: none;
+  overflow: visible;
+}
+.wingTitle,
+.wingQuiz,
+.wingAdvice a,
+.wingModes,
+.wingAdvice h3,
+.wingAdvice form {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.learn .wingTitle .wingArt {
+  width: 58px;
+  height: 52px;
+}
+.wingTitle small {
+  font-size: 13px;
+  color: var(--green);
+  font-weight: 600;
+}
+.wingTitle > div,
+.wingQuiz > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.learn .wingDrawer {
+  color: var(--ink);
+  text-align: left;
+  font-size: 15px;
+  font-weight: 400;
+  white-space: normal;
+}
+.wingModes {
+  margin: 18px 0;
+  background: var(--mint);
+  padding: 5px;
+  border-radius: 25px;
+  gap: 0;
+}
+.wingModes button {
+  width: 50%;
+  min-height: 40px;
+  justify-content: center;
+  color: var(--green);
+  border-radius: 22px;
+  font-size: 14px;
+}
+.wingModes [aria-pressed="true"] {
+  background: var(--sheet);
+  box-shadow: 0 2px 8px #10352912;
+  font-weight: 650;
+}
+.wingAdvice {
+  display: grid;
+  gap: 16px;
+}
+.wingAdvice section,
+.learn .wingQuiz {
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: clamp(15px, 2vw, 23px);
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.wingAdvice h3 {
+  font: 700 20px/1.5 var(--display);
+  color: var(--ink);
+}
+.learn .wingAdvice p,
+.learn .reader .wingQuiz p {
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--ink);
+  margin: 9px 0;
+}
+.wingAdvice h3:before {
+  content: "";
+  display: block;
+  width: 5px;
+  height: 17px;
+  transform: rotate(12deg);
+  border-radius: 60% 20%;
+  background: var(--seal);
+}
+.learn .wingAdvice :is(a, summary),
+.learn .wingQuiz :is(a, summary) {
+  font-size: 15px;
+  color: var(--green);
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  line-height: 1.65;
+}
+.learn .wingAdvice :is(a, details) {
+  border-top: 1px solid var(--line);
+  margin-top: 12px;
+  padding-top: 12px;
+}
+.wingAdvice a:hover,
+.wingQuiz a:hover {
+  text-decoration: underline;
+}
+.wingAdvice form {
+  flex-wrap: wrap;
+  margin: 18px 0;
+}
+.wingAdvice input {
+  min-width: min(180px, 100%);
+  flex: 1;
+  border: 1px solid var(--line);
+  font-size: 15px;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 10px 14px;
+  border-radius: 12px;
+  cursor: text;
+}
+.learn .wingAdvice .primary {
+  border-radius: 24px;
+  min-height: 44px;
+  padding: 10px 17px;
+  justify-content: center;
+  background: var(--green);
+  color: var(--sheet);
+}
+.learn .wingSource {
+  display: block;
+}
+.wingSource svg {
+  margin-right: 6px;
+  vertical-align: middle;
+}
+.learn .wingSource p {
+  font-weight: 400;
+  white-space: pre-wrap;
+}
+.learn .wingQuiz {
+  margin: 18px 0;
+  align-items: flex-start;
+  border-color: var(--line);
+  background: var(--paper);
+}
+.learn .wingQuiz .wingArt {
+  width: 46px;
+  height: 43px;
+}
+.learn .wingQuiz strong {
+  color: var(--green);
+  font-size: 16px;
+}
+.learn .wingQuiz ol {
+  padding-left: 20px;
+  margin: 12px 0;
+}
+.qaSettings {
+  padding: 11px 15px;
+  background: var(--paper);
+  border-radius: 15px;
+  border: 1px solid var(--line);
+}
+.learn .qaSettings summary {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--green);
+  cursor: pointer;
+}
+.qaSettings label {
+  margin: 12px 0 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wingArt .wingEyes {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: wingBlink 6s 2;
+  }
+  .wingButton:is(:hover, :focus-visible) .wingArt,
+  .wingTitle .wingArt,
+  .wingQuiz .wingArt {
+    animation: wingRise 0.72s var(--decel);
+  }
+  .wingAdvice section {
+    animation: pageIn 0.32s var(--decel);
+  }
+}
+@keyframes wingBlink {
+  0%,
+  46%,
+  52%,
+  100% {
+    transform: scaleY(1);
+  }
+  49% {
+    transform: scaleY(0.12);
+  }
+}
+@keyframes wingRise {
+  0% {
+    transform: translate(-9px, 4px) rotate(-14deg);
+  }
+  60% {
+    transform: translate(2px, -4px) rotate(5deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+@media (max-width: 1240px) {
+  .learn .wingButton span {
+    display: none;
+  }
+  .learn .wingButton {
+    width: 38px;
+    padding: 3px;
+  }
+  .learn .siteTools .helpLink {
+    display: none;
+  }
+}
+@media (min-width: 1001px) and (max-width: 1240px) {
+  .learn .siteTools .helpLink {
+    display: grid;
+    width: 30px;
+  }
+}
+@media (max-width: 440px) {
+  .learn .wingButton {
+    width: 33px;
+    height: 33px;
+    padding: 1px;
+  }
+  .learn .wingButton .wingArt {
+    width: 30px;
+    height: 29px;
+  }
+  .learn .siteTools {
+    gap: 3px;
+  }
+  .learn .wingTitle .wingArt {
+    width: 41px;
+    height: 40px;
+  }
+  .learn .wingTitle h2 {
+    font-size: 17px;
+  }
+}

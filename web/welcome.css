@@ -1,0 +1,452 @@
+/* The illustration is the full cover. Scrims belong to the picture, never the text. */
+.welcome {
+  touch-action: pan-y pinch-zoom;
+  --gutter: clamp(24px, 6.4vw, 136px);
+  --cream: #fffbee;
+  color: var(--cream);
+  position: relative;
+  isolation: isolate;
+  background: #062d26;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  grid-template-columns: minmax(0, 1fr);
+  transition: background-color 0.7s;
+}
+.welcome[data-scene="sea"] {
+  --sun: #a8edff;
+  background-color: #09254c;
+}
+.welcome[data-scene="sunset"] {
+  --sun: #ffbf84;
+  background-color: #531a12;
+}
+.welcome[data-scene="night"] {
+  --sun: #ffdc9d;
+  background-color: #231b37;
+}
+.canvas,
+.canvas:after,
+.canvas img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.canvas {
+  overflow: hidden;
+  z-index: -1;
+  background-position: center;
+  background-size: cover;
+}
+.canvas img {
+  object-fit: cover;
+  object-position: 57% 50%;
+}
+.canvas:after {
+  content: "";
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(4, 19, 21, 0.56),
+      transparent 19%,
+      transparent 72%,
+      rgba(8, 18, 19, 0.68)
+    ),
+    linear-gradient(
+      90deg,
+      rgba(6, 21, 20, 0.36),
+      rgba(4, 23, 24, 0.15) 40%,
+      transparent 67%
+    );
+}
+.welcome .siteHeader {
+  background: none;
+  border: 0;
+}
+.welcome .siteRow {
+  width: auto;
+  min-height: clamp(80px, 11vh, 112px);
+  margin-inline: var(--gutter);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+}
+.welcome .homeLink {
+  justify-self: start;
+}
+.welcome .siteTools {
+  justify-self: end;
+}
+.welcome .desktopLinks {
+  gap: clamp(24px, 3vw, 56px);
+  color: white;
+  text-shadow: 0 2px 6px #0007;
+}
+.welcome .desktopLinks a {
+  color: inherit;
+}
+.welcome .desktopLinks a:hover {
+  color: #fff6bf;
+}
+.welcome .desktopLinks a[aria-current]::after {
+  background: var(--sun);
+}
+.openLogin {
+  border-radius: 100px;
+  border: 1px solid #fff9;
+  color: white;
+  background: #102a2238;
+  backdrop-filter: blur(14px);
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.openLogin:hover,
+.galleryPager button:hover {
+  color: var(--ink);
+  background: var(--cream);
+}
+.invitation {
+  margin: clamp(40px, 7vh, 128px) var(--gutter);
+  align-self: center;
+  justify-self: start;
+  animation: pageIn 0.7s var(--decel);
+  text-shadow: 0 2px 18px #12291b4d;
+}
+.chapterCopy {
+  animation: pageIn 0.62s var(--decel);
+}
+.invitation h1 {
+  color: var(--cream);
+  font: 650 clamp(52px, 5.12vw, 100px)/1.32 var(--display);
+  letter-spacing: 0.025em;
+  margin-left: -0.045em;
+}
+.invitation h1 span {
+  position: relative;
+  color: inherit;
+  white-space: nowrap;
+}
+.invitation h1 svg {
+  color: var(--sun);
+  position: absolute;
+  bottom: -0.15em;
+  left: -5%;
+  width: 114%;
+  height: auto;
+  transform: rotate(-3deg);
+}
+.invitation p {
+  font-size: clamp(16px, 1.25vw, 22px);
+  line-height: 1.95;
+  letter-spacing: 0.04em;
+  color: var(--cream);
+  margin: clamp(24px, 4vh, 48px) 0;
+  text-wrap: pretty;
+}
+.welcomeActions,
+.welcomeActions a,
+.gallery,
+.galleryPager,
+.galleryArt,
+.sceneIndex {
+  display: flex;
+  align-items: center;
+}
+.welcomeActions {
+  gap: 32px;
+}
+.welcomeActions a {
+  border-radius: 60px;
+  background: var(--sun);
+  color: #172d22;
+  font-size: 16px;
+  font-weight: 650;
+  text-decoration: none;
+  text-shadow: none;
+  gap: 24px;
+  padding: 16px 28px;
+  box-shadow: 0 4px 22px #082a1f16;
+}
+.welcomeActions a:hover {
+  background: color-mix(in srgb, var(--sun) 72%, white);
+  transform: translateY(-2px);
+}
+.welcomeActions button {
+  color: inherit;
+  padding: 12px 0;
+  font-size: 16px;
+  font-weight: 500;
+  gap: 10px;
+  text-shadow: inherit;
+}
+.welcomeActions button:hover {
+  color: var(--sun);
+}
+.welcomeActions svg {
+  width: 20px;
+  height: 20px;
+  transition: transform 0.5s var(--decel);
+}
+.welcomeActions a:hover svg {
+  transform: translateX(5px);
+}
+.gallery {
+  justify-content: space-between;
+  padding: 16px var(--gutter) clamp(32px, 6vh, 80px);
+  gap: 16px;
+}
+.galleryPager,
+.galleryArt {
+  gap: 12px;
+}
+.galleryPager button {
+  border-radius: 50%;
+  color: inherit;
+  border: 1px solid #fff9;
+  width: 44px;
+  height: 44px;
+  justify-content: center;
+}
+.galleryPager svg {
+  width: 20px;
+  height: 20px;
+}
+.sceneIndex {
+  gap: 16px;
+  font:
+    500 15px/1.5 Georgia,
+    serif;
+  letter-spacing: 0.06em;
+  margin-left: 16px;
+}
+.sceneIndex span {
+  background: #ffffff4d;
+  width: clamp(80px, 8vw, 144px);
+  height: 2px;
+}
+.sceneIndex i {
+  display: block;
+  background: var(--cream);
+  width: 100%;
+  height: 2px;
+  transform-origin: left;
+  transition: transform 0.5s var(--decel);
+}
+.galleryArt span {
+  margin-right: 12px;
+  letter-spacing: 0.18em;
+  font: 500 16px var(--display);
+  text-shadow: 0 1px 5px #0007;
+}
+.galleryArt button {
+  border-radius: 10px;
+  overflow: hidden;
+  width: clamp(72px, 6vw, 106px);
+  aspect-ratio: 1.62;
+  position: relative;
+  box-shadow: 0 3px 12px #0002;
+}
+.galleryArt button:hover {
+  transform: translateY(-4px);
+}
+.galleryArt button[aria-busy="true"] {
+  outline: 1px dashed var(--sun);
+  outline-offset: 3px;
+  cursor: progress;
+}
+.galleryArt button[aria-pressed="true"] {
+  outline: 2px solid var(--cream);
+  outline-offset: 3px;
+}
+.galleryArt img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.galleryArt svg {
+  position: absolute;
+  right: 5px;
+  bottom: 5px;
+  background: var(--cream);
+  color: var(--ink);
+  border-radius: 50%;
+  width: 16px;
+  height: 16px;
+  padding: 2px;
+  stroke-width: 3;
+}
+.welcome :is(a, button):focus-visible {
+  outline: 3px solid white;
+  outline-offset: 5px;
+}
+@media (max-width: 1000px) {
+  .welcome .siteRow {
+    display: flex;
+  }
+  .welcome .desktopLinks {
+    gap: 20px;
+  }
+  .canvas:after {
+    background:
+      linear-gradient(
+        to bottom,
+        #021813a6,
+        transparent 22%,
+        transparent 65%,
+        #03110ee0
+      ),
+      linear-gradient(90deg, #001d19bb, #06151c33 65%, transparent);
+  }
+  .invitation h1 {
+    font-size: clamp(44px, 6.4vw, 64px);
+  }
+  .galleryArt span {
+    position: absolute;
+    top: -32px;
+    right: var(--gutter);
+    font-size: 13px;
+    margin: 0;
+  }
+  .galleryArt span[data-error="false"] {
+    clip-path: inset(50%);
+  }
+}
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+  .welcome {
+    --gutter: 6.2vw;
+  }
+  .welcome .siteRow {
+    min-height: 76px;
+    gap: 8px;
+  }
+  .openLogin {
+    padding: 8px 14px;
+    gap: 6px;
+  }
+  .openLogin svg {
+    width: 15px;
+  }
+  .canvas img,
+  .canvas canvas {
+    object-position: 78% 52%;
+    height: 76%;
+    mask-image: linear-gradient(#000 70%, transparent);
+  }
+  .canvas {
+    background-position: 78% center;
+    background-size: cover;
+  }
+  .canvas:after {
+    background: linear-gradient(
+      to bottom,
+      #021511a6,
+      transparent 17%,
+      transparent 30%,
+      #05171585 48%,
+      #061a18f2 75%,
+      #061b19f5
+    );
+  }
+  .invitation {
+    margin: max(24vh, 130px) var(--gutter) clamp(40px, 7vh, 72px);
+    align-self: end;
+  }
+  .invitation h1 {
+    font-size: min(10.6vw, 66px);
+  }
+  .invitation p {
+    font-size: clamp(13px, 3.6vw, 18px);
+    margin: 24px 0;
+    letter-spacing: 0;
+    line-height: 1.85;
+  }
+  .welcomeActions {
+    gap: clamp(14px, 5vw, 24px);
+  }
+  .welcomeActions a {
+    padding: 13px 20px;
+    gap: 14px;
+  }
+  .welcomeActions :is(a, button) {
+    font-size: 14px;
+  }
+  .welcomeActions svg {
+    width: 18px;
+    height: 18px;
+  }
+  .gallery {
+    padding: 0 var(--gutter) max(32px, env(safe-area-inset-bottom));
+  }
+  .galleryPager,
+  .galleryArt {
+    gap: 9px;
+  }
+  .gallery {
+    gap: 10px;
+  }
+  .galleryArt button {
+    width: clamp(38px, 11.5vw, 76px);
+    aspect-ratio: 1.16;
+    border-radius: 6px;
+  }
+  .galleryArt button[aria-pressed="true"] {
+    outline-offset: 2px;
+  }
+  .galleryArt svg,
+  .sceneIndex {
+    display: none;
+  }
+  .galleryPager button {
+    width: 38px;
+    height: 38px;
+  }
+}
+@media (max-width: 360px) {
+  .welcome .openLogin svg {
+    display: none;
+  }
+  .welcome .openLogin {
+    font-size: 13px;
+    padding: 8px 10px;
+  }
+  .welcomeActions {
+    gap: 16px;
+  }
+  .galleryPager button {
+    width: 34px;
+    height: 34px;
+  }
+  .galleryArt button {
+    width: 36px;
+  }
+  .galleryArt {
+    gap: 8px;
+  }
+  .gallery {
+    gap: 8px;
+  }
+}
+@media (max-height: 540px) and (min-width: 640px) {
+  .welcome .siteRow {
+    min-height: 62px;
+  }
+  .invitation {
+    margin: 16px var(--gutter);
+  }
+  .invitation h1 {
+    font-size: 38px;
+  }
+  .invitation p {
+    margin: 14px 0;
+    font-size: 14px;
+  }
+  .welcomeActions a {
+    padding: 10px 18px;
+  }
+  .gallery {
+    padding-bottom: 20px;
+  }
+}

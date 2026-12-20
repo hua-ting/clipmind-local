@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 60" preserveAspectRatio="none">
+  <defs>
+    <filter id="bristle" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".018 .31" numOctaves="3" seed="12" result="grain"/>
+      <feDisplacementMap in="SourceGraphic" in2="grain" xChannelSelector="R" yChannelSelector="G" scale="17"/>
+    </filter>
+  </defs>
+  <g filter="url(#bristle)">
+    <path d="M-20 15 Q52 20 151 30L87 20 Q273 46 380 43L334 38 Q456 48 603 33L543 36 Q701 17 827 21L803 18 Q920 21 978 14L940 20 Q1069 12 1188 30L1153 23 Q1298 39 1460 13V78H-20Z"/>
+    <path d="M-20 6 Q92 19 151 29L52 17 88 25 -20 17Z
+      M62 12 Q178 33 245 32L215 35Z M202 31L360 40 257 38Z
+      M376 38 Q525 41 639 26L573 37Z M531 31L785 13 706 22Z
+      M683 16Q812 9 869 19L800 15Z M847 16L1003 10 937 16Z
+      M998 10 Q1112 12 1202 27L1053 16Z M1158 23Q1304 32 1460 8L1330 32Z"/>
+    <path opacity=".66" d="M32 5L105 13 71 12Z M167 18L302 34 198 25Z M294 30L458 37 402 39Z
+      M443 32L574 26 511 32Z M631 17L778 6 689 16Z M900 11L974 5 951 10Z
+      M1022 7L1103 10 1090 12Z M1205 20L1345 16 1274 23Z M1304 23L1442 5 1428 12Z"/>
+  </g>
+  <path d="M0 51H1440V60H0Z"/>
+</svg>

@@ -1,0 +1,359 @@
+/* A separate workspace with its own library navigation and media actions. */
+.app .wrap.top {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+}
+.app .brand {
+  display: inline-flex;
+  gap: 14px;
+  align-items: center;
+}
+.app .brand > span:last-child {
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  font-weight: 600;
+  border-left: 1px solid var(--line);
+  padding-left: 14px;
+  color: var(--green);
+}
+.app .top nav {
+  display: flex;
+  gap: 20px;
+  flex: none;
+  margin-left: 8px;
+}
+.app .top .studioTools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+.app .top .studioReturn {
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  padding: 9px 12px;
+  border-radius: 24px;
+  font-weight: 500;
+  color: var(--green);
+}
+.app .studioReturn:hover,
+.app .studioTools > button:hover {
+  background: var(--mint);
+}
+.app .studioTools > button:not(.studioReturn) {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  color: var(--green);
+}
+.studioTools svg {
+  width: 19px;
+}
+.app .wrap.top > .primary {
+  white-space: nowrap;
+  border-radius: 24px;
+}
+.app .library .studioIntro {
+  background-image:
+    linear-gradient(
+      90deg,
+      #112e2b 20%,
+      #122a29eb 38%,
+      #1a2828bd 51%,
+      transparent 78%
+    ),
+    url("/art/studio.webp");
+  background-size:
+    cover,
+    57% auto;
+  background-position:
+    center,
+    right 50%;
+  background-repeat: no-repeat;
+  padding: 32px 4%;
+  margin-bottom: 22px;
+  border-radius: 22px;
+}
+.app .heading.studioIntro p:first-child {
+  font:
+    600 12px/1.6 Georgia,
+    "Microsoft YaHei UI",
+    serif;
+  letter-spacing: 0.13em;
+  color: #ffdf94;
+}
+.app main > .heading.studioIntro h1 {
+  margin: 5px 0;
+  font-size: clamp(26px, 2.55vw, 36px);
+}
+.app .studioIntro .studioHow {
+  display: flex;
+  align-items: center;
+  color: #ffdf94;
+  margin-top: 14px;
+  gap: 8px;
+  font-size: 14px;
+}
+.studioHow svg {
+  width: 17px;
+}
+.app main.library > form {
+  margin-bottom: 30px;
+  border-radius: 18px;
+}
+.app .head {
+  margin: 26px 0 16px;
+}
+.app .grid article {
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--sheet);
+  border: 1px solid var(--line);
+}
+.app .grid .card {
+  border: none;
+  box-shadow: none;
+  width: 100%;
+  background: transparent;
+}
+.app .grid article:hover {
+  box-shadow: var(--lift);
+}
+.app .studioHelp .dialogSheet {
+  color: var(--ink);
+  background: var(--sheet);
+}
+.app .studioHelp .dialogArt {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+.app .studioHelp .dialogContent {
+  padding: 22px 26px 30px;
+}
+.studioHelp .dialogContent > a {
+  display: block;
+  color: var(--green);
+  margin-top: 16px;
+  font-size: 14px;
+}
+.studioHelp .primary {
+  margin-top: 16px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .app main {
+    animation: pageIn 0.45s var(--decel);
+  }
+}
+.app .localResume {
+  margin: 26px 0;
+}
+.app .localResume h2 {
+  margin-bottom: 14px;
+}
+.app .localResume > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+  gap: 12px;
+}
+.app .localResume .localItem {
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  gap: 10px;
+  background: var(--sheet);
+  padding: 10px 14px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+}
+.app .localResume button {
+  min-width: 0;
+  background: none;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.app .localResume button:last-child {
+  color: var(--muted);
+  padding: 8px;
+}
+.app .localResume button:first-child {
+  padding: 6px 0;
+  flex: 1;
+}
+.app .localResume span {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.app .localResume small {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+}
+@media (max-width: 1040px) {
+  .app .wrap.top {
+    gap: 10px;
+  }
+  .app .top nav {
+    gap: 12px;
+  }
+  .app .brand .wordmark {
+    font-size: 23px;
+  }
+  .app .brand > span:last-child {
+    font-size: 13px;
+    padding-left: 10px;
+  }
+  .app .top .studioReturn {
+    padding-inline: 6px;
+  }
+}
+@media (max-width: 900px) {
+  .app .wrap.top {
+    height: auto;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 10px;
+    padding: 13px 0 0;
+  }
+  .app .top .studioTools {
+    grid-row: 1;
+    grid-column: 2/4;
+  }
+  .app .wrap.top nav {
+    grid-column: 1/3;
+    grid-row: 2;
+    justify-content: flex-start;
+    width: auto;
+    margin: 0;
+    gap: 20px;
+  }
+  .app .wrap.top > .primary {
+    grid-column: 3;
+    grid-row: 2;
+    padding: 8px 14px;
+    margin-bottom: 7px;
+  }
+  .app .library .studioIntro {
+    background-size:
+      cover,
+      auto 100%;
+  }
+}
+@media (max-width: 660px) {
+  .app .brand {
+    gap: 7px;
+  }
+  .app .brand .wordmark {
+    font-size: 21px;
+  }
+  .app .brand > span:last-child {
+    display: none;
+  }
+  .app .wrap.top nav {
+    gap: 12px;
+  }
+  .app .wrap.top nav button {
+    font-size: 13px;
+    gap: 5px;
+    padding: 7px 0;
+  }
+  .app .top .studioReturn {
+    font-size: 13px;
+    gap: 3px;
+    padding: 4px;
+  }
+  .app .top .studioTools {
+    gap: 2px;
+  }
+  .app .studioTools > button:not(.studioReturn) {
+    width: 32px;
+    height: 32px;
+  }
+  .app .library .studioIntro {
+    background-image:
+      linear-gradient(90deg, #0c222af5, #102229c9 57%, #10222940),
+      url("/art/studio.webp");
+    background-size: cover, cover;
+    padding: 24px 20px;
+  }
+  .app .library .studioIntro > * {
+    max-width: 94%;
+  }
+  .app main.library > form {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+    padding: 10px 12px;
+  }
+  .app main.library > form > input {
+    grid-column: 1/-1;
+    width: 100%;
+    padding: 8px 28px 9px 6px;
+  }
+  .app main.library > form > button[aria-label] {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+  }
+  .app main.library > form > input {
+    grid-row: 1;
+  }
+  .app main.library > form > button[aria-label] svg {
+    display: block;
+  }
+  .app main.library > form select {
+    width: 100%;
+  }
+  .app .head {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+}
+@media (max-width: 375px) {
+  .app .brand .wordmark {
+    font-size: 18px;
+  }
+  .app .brand svg {
+    width: 27px;
+  }
+  .app .wrap.top nav button svg {
+    display: none;
+  }
+  .app .top .studioReturn svg {
+    display: none;
+  }
+}
+
+.app .studioEmpty {
+  display: grid;
+  place-items: center;
+  gap: 10px;
+  border: 1px dashed color-mix(in srgb, var(--muted) 55%, transparent);
+  border-radius: 20px;
+  padding: 34px 20px;
+  background: var(--sheet);
+  text-align: center;
+}
+.app .studioEmpty > svg {
+  width: 38px;
+  height: 38px;
+  color: var(--green);
+}
+.app .studioEmpty > p {
+  margin: 0 0 8px;
+  line-height: 1.75;
+}
+.app .studioEmpty button:not(.primary) {
+  color: var(--green);
+}

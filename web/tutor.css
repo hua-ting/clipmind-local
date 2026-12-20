@@ -1,0 +1,99 @@
+.askNotes {
+  color: var(--green);
+  font-weight: 600;
+  font-size: 14px;
+}
+.tutor {
+  color: inherit;
+  border: 0;
+  border-radius: 20px;
+  width: min(580px, 94vw);
+  padding: 24px;
+  max-height: 90vh;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+}
+.tutor::backdrop {
+  background: #0d2e2590;
+}
+.tutor fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.tutorTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.tutorTop button,
+.tutor a {
+  color: var(--green);
+  white-space: nowrap;
+  font-size: 14px;
+}
+.tutor p,
+.tutor label,
+.tutor summary {
+  font-size: 14px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+.tutor textarea,
+.tutor select,
+.tutor input[type="password"] {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0 12px;
+  border: 1px solid #bbd1c7;
+  border-radius: 10px;
+  color: inherit;
+  font: inherit;
+  min-width: 0;
+}
+.tutor textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+.tutor input[type="password"] {
+  cursor: text;
+}
+.tutor .primary {
+  margin-top: 16px;
+}
+.tutor [role="alert"] {
+  color: #a23421;
+}
+.studyNote {
+  background: #edf8ef;
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 18px;
+}
+.studyNote summary {
+  cursor: pointer;
+}
+.studyNote .tutorTop {
+  margin-top: 12px;
+}
+.learnActions {
+  flex-wrap: wrap;
+}
+
+.noteSource {
+  max-height: 150px;
+  overflow: auto;
+  background: white;
+  padding: 10px;
+  border-radius: 8px;
+}
+.studyNote details {
+  padding: 6px 0;
+  color: var(--green);
+}
+.studyNote .recall {
+  border-top: 1px solid #cfdfd4;
+  margin: 8px 0;
+}

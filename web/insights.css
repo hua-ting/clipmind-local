@@ -1,0 +1,100 @@
+.insights {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+}
+.insights .cmPanel {
+  margin: 0;
+  min-width: 0;
+}
+.insights h2 {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.insights select {
+  max-width: 100%;
+  width: auto;
+}
+.insights .cmSpread {
+  margin: 0;
+}
+.metricStrip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.metricStrip.pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.metricStrip > div {
+  display: grid;
+  gap: 5px;
+  align-content: space-between;
+  background: var(--paper);
+  border-radius: 15px;
+  padding: clamp(12px, 1.9vw, 22px);
+  border-bottom: 3px solid var(--mint);
+}
+.metricStrip strong {
+  color: var(--green);
+  font: 700 clamp(21px, 2.4vw, 32px)/1.4 var(--display);
+  font-variant-numeric: tabular-nums;
+}
+.metricStrip span,
+.insights small {
+  font-size: 14px;
+  color: var(--muted);
+}
+.insights summary {
+  cursor: pointer;
+  color: var(--green);
+  font-weight: 600;
+  padding: 6px 0;
+}
+.insightSteps {
+  border-top: 1px solid var(--line);
+}
+.insightSteps > div {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 2fr) 1fr 90px 130px;
+  gap: 14px;
+  margin: 10px 0;
+}
+.insightSteps progress {
+  width: 100%;
+  min-width: 0;
+}
+.insights .splitTest {
+  border-top: 4px solid var(--seal);
+}
+.splitTest b {
+  color: var(--seal);
+}
+@media (max-width: 760px) {
+  .metricStrip {
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+  }
+  .insightSteps > div {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .insightSteps progress {
+    grid-row: 2;
+  }
+  .insights .cmSpread select {
+    width: 100%;
+  }
+}
+@media (max-width: 485px) {
+  .metricStrip.pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .metricStrip strong {
+    font-size: 19px;
+  }
+  .insights .cmPanel {
+    padding: 14px;
+  }
+}

@@ -1,0 +1,371 @@
+/* The cover page has its own day-to-night artwork. Reading preferences only apply inside the product. */
+:root[data-reading="night"]:has(.learn, .app) {
+  color-scheme: dark;
+  --ink: #f2eee2;
+  --muted: #b1c6bc;
+  --paper: #101e22;
+  --sheet: #182b2d;
+  --line: #365054;
+  --mint: #234440;
+  --green: #99e1c1;
+  --seal: #ff9979;
+  --lift: 0 8px 26px #050d1740;
+  --darkText: #112c2c;
+  --brass: #493827;
+  --sand: #ffe2a9;
+}
+[data-reading="night"] :is(.learn, .app) {
+  color: var(--ink);
+  background-color: var(--paper);
+  &
+    :is(
+      .cmHero,
+      .learnHero,
+      .plazaHeading,
+      .shelfTitle,
+      .recommendHeading,
+      .studioIntro,
+      .chapterHeading,
+      .itinerary,
+      .customHeading
+    ) {
+    color: #fffefa;
+  }
+  &
+    :is(
+      .learnHero,
+      .cmHero,
+      .shelfTitle,
+      .plazaHeading,
+      .recommendHeading,
+      .studioIntro
+    )
+    p {
+    color: #fffefa;
+  }
+  &
+    :is(
+      .courseCommunity,
+      .reviewCard,
+      .lessonCard,
+      .contributionCard,
+      .contributorHeader,
+      .reviewList a,
+      .reviewCatalog a,
+      .customProgress,
+      .customRouteList li,
+      .customRouteList a,
+      .recommendedCourse,
+      .recommendSearch,
+      .localItem,
+      .shareDialog,
+      .noteSource,
+      .tutor,
+      .studyNote,
+      .templateIntroduction,
+      .stats div,
+      .transferInfo,
+      .routeLibrary,
+      .recommendForm,
+      .communityEditor,
+      .customOrdered li,
+      .customRouteEditor,
+      .shareForm,
+      .progressAccountBody,
+      .communityRevision,
+      .noteDiscussion,
+      .cm form,
+      .cm .cmTile,
+      .cmPanel,
+      .timeNotes,
+      .qaHistory,
+      form
+    ) {
+    background-color: var(--sheet);
+    border-color: var(--line);
+  }
+  &
+    :is(
+      .lessonCard,
+      .reviewCard,
+      .reviewList,
+      .contributorHeader,
+      .contributionCard,
+      .customHeading,
+      .reader,
+      .routeCard,
+      .routeSteps,
+      .routeOverview,
+      .overview,
+      .cardCopy,
+      .cm,
+      .courseCommunity,
+      .courseCard,
+      .recommendedCourse,
+      .plazaCard,
+      .qaAnswer,
+      .qaSource,
+      .qaHistory,
+      .qaSource span,
+      .row,
+      .customProgress,
+      .routeLibrary,
+      .routeChoices,
+      .transferInfo,
+      .studioHint,
+      .templateIntroduction,
+      .meta,
+      .panel,
+      .task,
+      .tile,
+      .stats
+    )
+    :is(p, li):not(.cmHero p, .itinerary p) {
+    color: var(--muted);
+  }
+  &
+    :is(
+      .lessonCard,
+      .reviewPage,
+      .routeCard,
+      .reader p,
+      .reader .case p,
+      .qaAnswer,
+      .qaSource span,
+      .qaHistory,
+      .courseOpen,
+      .routeOverview,
+      .routeSteps,
+      .routeChoices a,
+      .customHeading,
+      .cm form,
+      .cardCopy,
+      .cmTile,
+      .sharedNote,
+      .reviewCatalog a,
+      .reviewList a,
+      .row,
+      .catalogHead select,
+      .cmLine,
+      .progressAccountBody,
+      .transferInfo,
+      .task,
+      .tile,
+      .stats,
+      .recommendForm,
+      .app article
+    ) {
+    color: var(--ink);
+  }
+  &
+    :is(
+      .categories button,
+      .cm button,
+      .cmActions a,
+      .cmLine,
+      .routeStep,
+      .sharedNote,
+      .routeContext,
+      .cmTest,
+      .cmChapter details,
+      .cmGenerator,
+      .qaSource,
+      .tools,
+      .correct,
+      .case,
+      .studioPack,
+      .examples button,
+      .transferActions button,
+      .notice,
+      .sharePanel,
+      .communityRevision,
+      .reviewSummary,
+      .customNext,
+      .questionSample,
+      .arbor,
+      .tutorPanel,
+      .noteDiscussion,
+      .customActions button,
+      .progressAccountActions button,
+      .routeSteps button,
+      .learnActions button:not(.primary),
+      .reviewActions button:not(.primary)
+    ) {
+    background-color: var(--mint);
+    border-color: var(--line);
+    color: var(--green);
+  }
+  &
+    :is(
+      .reader .case,
+      .wrong,
+      .reader .wrong,
+      .cmPill,
+      .cmAlert,
+      .saveCourse.marked,
+      .linkedNote
+    ) {
+    background-color: var(--brass);
+    color: var(--sand);
+    border-color: #765237;
+  }
+  & .reader .case :is(p, small, strong) {
+    color: var(--sand);
+  }
+  &
+    :is(
+      .cm a:hover,
+      .cm summary,
+      .backLearn,
+      .customActions a,
+      .siteTools a:hover,
+      .sharePanel a,
+      .cm button:hover,
+      .reviewList a:hover,
+      .communityHeading button,
+      .qaSource strong,
+      .readerTop button,
+      .readerTop a,
+      .syllabus button,
+      .cm label,
+      .row b
+    ) {
+    color: var(--green);
+  }
+  &
+    :is(
+      .learnSearch,
+      .siteTools .progressAccountBody,
+      .progressAccountBody label,
+      .qaSource,
+      .cmPanel label,
+      .readerTop button:hover,
+      .learnSearch input
+    ) {
+    color: var(--ink);
+  }
+  & :is(input:not([type="checkbox"]), select, textarea, option) {
+    background-color: var(--sheet);
+    color: var(--ink);
+    border-color: var(--line);
+  }
+  &
+    :is(
+      .primary,
+      .cm .primary,
+      .categories button.selected,
+      .learnSearch button:last-child,
+      .learnActions .primary,
+      .cm button[aria-pressed="true"],
+      .arbor button[data-done="true"],
+      .cmMap button.done span,
+      .siteTools .progressAccount summary,
+      .cm .dayTiles button[data-level="3"],
+      .routeStep:has(svg),
+      .studioPack,
+      .cmHero .cmActions a:not(.primary),
+      .dismiss:hover
+    ) {
+    background: var(--green);
+    color: var(--darkText);
+  }
+  &
+    :is(
+      .primary:hover,
+      .cmHero .primary,
+      .plazaHeading > a,
+      .recommendHeading > button,
+      .customHeading > button,
+      .studioIntro .primary,
+      .lessonCard .primary:hover
+    ) {
+    background: var(--sun);
+    color: var(--darkText);
+  }
+  & .journalGrid .dayTiles button[data-level="0"] {
+    background: var(--paper);
+    color: var(--muted);
+  }
+  & .dayTiles button[data-level="2"] {
+    background: #337263;
+    color: white;
+  }
+  & .garden .arbor {
+    background:
+      radial-gradient(ellipse at 44% 25%, #1b3b3f, transparent 60%), #0b2329;
+  }
+  & .garden .arbor button:not([data-done="true"]) {
+    background: var(--sheet);
+    color: var(--ink);
+  }
+  & .cmHero [role="status"]:not(:empty) {
+    color: var(--sheet);
+  }
+  & .qa .qaSource:hover {
+    border-color: var(--sun);
+  }
+  & .row:hover {
+    background: var(--mint);
+  }
+  & .cm .cmHero p {
+    color: #fffdf5;
+  }
+  & .cmPaths > a,
+  & .cm .cmPaths > a:hover,
+  & .app .meta {
+    color: var(--ink);
+  }
+  & .saveCourse:not(.marked) {
+    color: var(--ink);
+    background: var(--sheet);
+  }
+  & .customRouteEditor [role="alert"],
+  & .cm .cmHero [role="alert"],
+  & .cm [role="alert"],
+  & .tutor [role="alert"] {
+    color: var(--seal);
+  }
+  & .cm .cmHero .primary,
+  & .plazaHeading > a.primary,
+  & .recommendHeading > button.primary {
+    color: var(--darkText);
+    background: var(--sun);
+  }
+  & .progressAccountBody button:not(.primary) {
+    color: var(--green);
+    background: transparent;
+  }
+  & button:focus-visible,
+  & a:focus-visible,
+  & summary:focus-visible {
+    outline-color: var(--sun);
+  }
+  & progress::-webkit-progress-bar {
+    background: var(--line);
+  }
+  & ::placeholder {
+    color: var(--muted);
+  }
+  & progress {
+    accent-color: var(--green);
+  }
+}
+[data-reading="night"] .learn[data-page="my-routes"] .customHeading {
+  color: #fffefa;
+}
+[data-reading="night"] .app article {
+  background: var(--sheet);
+}
+[data-reading="night"] .learn .cmHero .cmActions a:not(.primary) {
+  background: var(--sheet);
+  color: var(--green);
+}
+[data-reading="night"] .learn .cm .dayTiles button[data-level="1"] {
+  background: var(--mint);
+  color: var(--ink);
+}
+[data-reading="night"]
+  .learn
+  :is(.reader .chapterHeading small, .cmHero small) {
+  color: var(--sun);
+}

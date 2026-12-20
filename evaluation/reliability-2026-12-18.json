@@ -1,0 +1,117 @@
+{
+  "commit": "ad67e924f21ec83facf0251858d1cf19643a77dd",
+  "date": "2026-12-18",
+  "script": "evaluation/check_reliability.py",
+  "methodology": "docs/reliability.md",
+  "conditions": {
+    "scope": "local loopback, synthetic data",
+    "jvm": "Java 21",
+    "heap_mib": 256,
+    "notes": 100,
+    "warmup_per_round": 300
+  },
+  "results": {
+    "uncached": [
+      {
+        "requests": 8400,
+        "concurrency": 12,
+        "bytes": 73715,
+        "prepare_us": 474.055,
+        "requests_s": 3201.0,
+        "p50_ms": 3.49,
+        "p95_ms": 5.86,
+        "redis": 0,
+        "redisGets": 0,
+        "memory": 0,
+        "misses": 8400,
+        "redisErrors": 0
+      },
+      {
+        "requests": 8400,
+        "concurrency": 12,
+        "bytes": 73715,
+        "prepare_us": 325.934,
+        "requests_s": 3444.1,
+        "p50_ms": 3.33,
+        "p95_ms": 5.27,
+        "redis": 0,
+        "redisGets": 0,
+        "memory": 0,
+        "misses": 8400,
+        "redisErrors": 0
+      },
+      {
+        "requests": 8400,
+        "concurrency": 12,
+        "bytes": 73715,
+        "prepare_us": 232.759,
+        "requests_s": 4191.4,
+        "p50_ms": 2.71,
+        "p95_ms": 4.61,
+        "redis": 0,
+        "redisGets": 0,
+        "memory": 0,
+        "misses": 8400,
+        "redisErrors": 0
+      }
+    ],
+    "transfer": {
+      "bytes": 134217739,
+      "resumed_bytes": 67108864,
+      "write_seconds": 1.411
+    },
+    "worker_recovery_s": 2.35,
+    "expired_to_DONE_s": 1.06,
+    "expired_to_DEAD_s": 1.05,
+    "l2_probe": {
+      "redis": 3,
+      "redisGets": 3,
+      "misses": 0,
+      "redisErrors": 0
+    },
+    "cached": [
+      {
+        "requests": 8400,
+        "concurrency": 12,
+        "bytes": 73715,
+        "prepare_us": 3.173,
+        "requests_s": 3554.0,
+        "p50_ms": 3.2,
+        "p95_ms": 5.25,
+        "redisErrors": 0,
+        "misses": 0,
+        "memory": 8399,
+        "redisGets": 1,
+        "redis": 1
+      },
+      {
+        "requests": 8400,
+        "concurrency": 12,
+        "bytes": 73715,
+        "prepare_us": 4.033,
+        "requests_s": 3755.5,
+        "p50_ms": 3.03,
+        "p95_ms": 5.23,
+        "redisErrors": 0,
+        "misses": 0,
+        "memory": 8399,
+        "redisGets": 1,
+        "redis": 1
+      },
+      {
+        "requests": 8400,
+        "concurrency": 12,
+        "bytes": 73715,
+        "prepare_us": 2.236,
+        "requests_s": 5233.0,
+        "p50_ms": 2.15,
+        "p95_ms": 3.81,
+        "redisErrors": 0,
+        "misses": 0,
+        "memory": 8399,
+        "redisGets": 1,
+        "redis": 1
+      }
+    ]
+  }
+}

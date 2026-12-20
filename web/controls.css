@@ -1,0 +1,193 @@
+/* Numbered steps in the study guide and the studio help dialog. */
+.handbook ol,
+.studioHelp ol {
+  list-style: none;
+  padding: 0;
+  counter-reset: step;
+}
+.handbook li,
+.studioHelp li {
+  position: relative;
+  padding-left: 42px;
+  margin: 20px 0;
+  counter-increment: step;
+}
+.handbook li:before,
+.studioHelp li:before {
+  content: counter(step, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: -3px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  font:
+    700 14px Georgia,
+    serif;
+  background: var(--mint);
+  color: var(--green);
+  border-radius: 50%;
+}
+.handbook li p,
+.studioHelp li p {
+  margin: 4px 0 0;
+  line-height: 1.8;
+}
+
+/* Keep platform keyboard, form, type-ahead and screen reader behavior. */
+:root :is(.learn, .app) select:not([multiple]) {
+  appearance: none;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  box-sizing: border-box;
+  padding: 8px 36px 8px 14px;
+  font:
+    500 14px/1.55 "Segoe UI",
+    "PingFang SC",
+    "Microsoft YaHei UI",
+    sans-serif;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+  background-color: var(--sheet);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M3 6l5 5 5-5' stroke='%23588272' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-position: right 12px center;
+  background-repeat: no-repeat;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s,
+    background-color 0.2s;
+}
+:root :is(.learn, .app) select:not([multiple]):hover {
+  border-color: var(--green);
+}
+:root :is(.learn, .app) select:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+:root :is(.learn, .app) select:disabled {
+  opacity: 0.58;
+  cursor: not-allowed;
+}
+@supports (appearance: base-select) {
+  :root :is(.learn, .app) select:not([multiple]),
+  :root :is(.learn, .app) select::picker(select) {
+    appearance: base-select;
+  }
+  :root :is(.learn, .app) select:not([multiple]) {
+    padding-inline-end: 14px;
+    background-image: none;
+    align-items: center;
+    gap: 12px;
+    overflow: hidden;
+  }
+  :root :is(.learn, .app) select::picker-icon {
+    content: "";
+    width: 7px;
+    height: 7px;
+    flex: none;
+    border-right: 1.8px solid;
+    border-bottom: 1.8px solid;
+    color: var(--green);
+    transform: translateY(-2px) rotate(45deg);
+    margin-inline: auto 2px;
+    transition: transform 0.22s;
+  }
+  :root :is(.learn, .app) select:open::picker-icon {
+    transform: translateY(1px) rotate(225deg);
+  }
+  :root :is(.learn, .app) select::picker(select) {
+    background: var(--sheet);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 6px;
+    margin-block: 6px;
+    min-inline-size: max(min(160px, 90vw), anchor-size(width));
+    inline-size: max-content;
+    max-inline-size: min(480px, 94vw);
+    max-block-size: min(320px, 46dvh);
+    overflow: auto;
+    overscroll-behavior: contain;
+    box-shadow:
+      0 14px 46px #0d231d26,
+      0 3px 12px #0d231d0a;
+    scrollbar-width: thin;
+    scrollbar-color: var(--muted) transparent;
+  }
+  :root :is(.learn, .app) select:not([multiple]) option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 40px;
+    cursor: pointer;
+    border-radius: 10px;
+    padding: 9px 12px;
+    line-height: 1.5;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    background: transparent;
+    color: var(--ink);
+  }
+  :root :is(.learn, .app) select:not([multiple]) option:checked {
+    color: var(--green);
+    font-weight: 650;
+    background: var(--mint);
+  }
+  :root :is(.learn, .app) select option::checkmark {
+    order: 1;
+    margin-inline-start: auto;
+    color: var(--green);
+  }
+  :root
+    :is(.learn, .app)
+    select:not([multiple])
+    option:is(:hover, :focus-visible) {
+    background: color-mix(in srgb, var(--green) 13%, var(--sheet));
+    outline: 1px solid var(--green);
+    outline-offset: -1px;
+  }
+  :root :is(.learn, .app) select option:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    select:open::picker(select) {
+      animation: unfoldMenu 0.18s ease-out;
+    }
+  }
+}
+@keyframes unfoldMenu {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+}
+:root .learn .catalogHead select {
+  border-radius: 24px;
+  min-height: 38px;
+  font-size: 13px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .progressAccount[open] .progressAccountBody {
+    animation: unfoldMenu 0.2s ease-out;
+  }
+}
+@media (max-width: 520px) {
+  :root .learn .catalogHead select {
+    font-size: 12px;
+    min-height: 36px;
+    padding-block: 7px;
+  }
+}
+@media (forced-colors: active) {
+  :root :is(.learn, .app) select:not([multiple]) {
+    appearance: auto;
+    background-image: none;
+  }
+}

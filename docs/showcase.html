@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>ClipMind · 录屏检索与学习平台</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f5eb;color:#15372f;font:16px/1.8 "Segoe UI","Microsoft YaHei",sans-serif}
+main{width:min(1130px,92%);margin:0 auto 60px}
+header,nav,.split{display:flex;align-items:center;gap:18px;justify-content:space-between}
+header{padding:22px 0;border-bottom:1px solid #d0d8cb}
+strong,h1,h2{font-family:Georgia,"Songti SC",SimSun,serif}
+header strong{font-size:26px;display:flex;align-items:center;gap:10px}
+header svg{width:36px}
+small{color:#526960;font-size:14px}
+h1{font-size:clamp(34px,4.6vw,58px);line-height:1.36;letter-spacing:-.03em;margin:12px 0}
+h2{font-size:26px;margin:12px 0}
+p{margin:8px 0 18px}
+.split{padding:40px 0 30px;align-items:end}
+.split p{max-width:440px}
+nav{justify-content:start;gap:6px;flex-wrap:wrap}
+button{color:#154836;font:inherit;cursor:pointer;background:#e3eade;padding:9px 18px;border-radius:50px;border:0;font-size:14px}
+button[aria-pressed=true]{background:#16553f;color:white}
+button:hover,button:focus-visible{outline:2px solid #b6552b;outline-offset:1px}
+.deck{display:grid;grid-template-columns:2.2fr 1fr;gap:0;align-items:center;background:#12372f;border-radius:22px;overflow:hidden;color:#fffcf1;box-shadow:0 20px 42px #23322912}
+video{display:block;width:100%;aspect-ratio:1.6;background:#0b221e}
+aside{padding:clamp(20px,3vw,40px)}
+aside small{color:#ffda83;font-weight:bold}
+aside p{color:#deebe2;font-size:15px}
+aside button{display:flex;gap:22px;border-radius:0;width:100%;color:#fff;background:transparent;border-top:1px solid #ffffff30;padding:12px 0;text-align:left}
+aside b{color:#ffda83;font-variant-numeric:tabular-nums}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:38px 0 16px}
+article{border-top:1px solid #c5cebf;padding:16px 0}
+article strong{display:block;color:#15543f;font-size:32px}
+article p{font-size:15px;margin:6px 0}
+footer{border-top:1px solid #c5cebf;padding-top:18px}
+@media(max-width:860px){.deck,.metrics{grid-template-columns:1fr}.split{display:block;padding-top:24px}.metrics{gap:0}header small{font-size:12px}header strong{font-size:21px}button{padding:8px 13px}}
+</style>
+<main>
+<header><strong><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#176048" d="M1 12 39 4 22 37 16 21 34 8 12 18Z"/><path fill="#cf6829" d="m14 22 1 9 5-5Z"/></svg>ClipMind</strong><small>Java 后端 · AI 应用</small></header>
+<div class="split"><div><small>本地录屏检索 × 在线学习</small><h1>把问题带回<br>视频里的那一秒。</h1></div>
+<div><p>搜索视频里说过的话或出现过的代码，跳回原片核对。再把值得留下的知识做成笔记、练习和复习卡片。</p>
+<nav aria-label="选择实录"><button aria-pressed="true">技术实录 · 31 秒</button><button aria-pressed="false">学习体验 · 42 秒</button></nav></div></div>
+<section class="deck">
+<video id="film" controls playsinline preload="auto" aria-label="带中文字幕的产品实录" src="engineering.mp4"></video>
+<aside aria-live="polite"><small>01　/　本地工作台</small><h2>从问题找到证据</h2>
+<p>两段合成教学视频，实际运行本机转写、画面识别和检索。点下方时间可跳转实录。</p>
+<button data-time="5.5"><b>00:05</b>定位重复扣款的讲解</button>
+<button data-time="14.8"><b>00:15</b>搜索画面中的代码</button>
+<button data-time="24.2"><b>00:24</b>动手调节声音起点</button></aside></section>
+<section class="metrics">
+<article><small>课程检索 · 口语改写题</small><strong>15 → 24 / 30</strong><p>首条正确小节从 15 道增至 24 道。结合人工扩词、关键词覆盖与独立向量打分，引用仍保留原文。</p></article>
+<article><small>故障恢复 · 本机注入</small><strong>3 次尝试</strong><p>首次执行中途失去租约，第二次缺少索引。第三次产物齐全并通过数据库条件更新，任务才显示完成。</p></article>
+<article><small>个人媒体 · 数据边界</small><strong>本地处理</strong><p>录屏原件留在本机。只有主动选入学习包的内容才进入编辑流程，发布前再确认。</p></article>
+</section>
+<footer><small>Java 21 · Spring Boot · PostgreSQL / pgvector · Redis Streams · Python · React / TypeScript</small><br>
+<small>本地原型。检索数据来自课程开发题，故障测试使用真实数据库与队列和模拟处理进程。两段实录均无声，附操作字幕。</small></footer>
+</main>
+<script>
+const film=document.querySelector("video"), panel=document.querySelector("aside");
+const chapters=[panel.innerHTML,'<small>02　/　学习平台</small><h2>沿着出处继续学习</h2><p>跟随示例账号完成一节摄影课，向课程提问，再回到知识卡片复习。</p><button data-time="0"><b>00:00</b>从选课开始</button><button data-time="16"><b>00:16</b>练习与提问</button><button data-time="35"><b>00:35</b>路线与知识花园</button>'];
+const files=[film.getAttribute("src"),"clipmind-tour.mp4"];
+const buttons=document.querySelectorAll("nav button");
+buttons.forEach((button,i)=>button.onclick=()=>{
+  if(button.getAttribute("aria-pressed")==="true")return;
+  buttons.forEach((b,j)=>b.setAttribute("aria-pressed",String(i===j)));
+  film.src=files[i];panel.innerHTML=chapters[i];film.play().catch(()=>{});
+});
+panel.onclick=e=>{const b=e.target.closest("button");if(b){film.currentTime=Number(b.dataset.time);film.play().catch(()=>{})}};
+</script>
+</html>

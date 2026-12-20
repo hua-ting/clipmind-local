@@ -1,0 +1,92 @@
+.sampler .cmActions a[aria-current],
+.sampler [aria-current="step"],
+.sampler .sampleChoice[aria-pressed="true"] {
+  background: #155746;
+  color: #fffdf0;
+}
+.sampleScene {
+  display: grid;
+  grid-template-columns: minmax(220px, 2fr) minmax(0, 3fr);
+  gap: 20px;
+  margin: 24px 0 36px;
+}
+.sampleSide {
+  border-radius: 22px;
+  background: #e4ecdc;
+  color: #143b31;
+  overflow: hidden;
+}
+.sampleSide .courseArt {
+  display: block;
+  width: 100%;
+  height: 155px;
+  object-fit: cover;
+}
+.sampleSide > div {
+  padding: 22px;
+}
+.sampleScene .sampleSide button,
+.sampleChoice {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  margin: 6px 0;
+  text-align: left;
+  white-space: normal;
+  padding: 10px 14px;
+}
+.sampleScene article {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  justify-content: center;
+}
+.sampleScene .flipPractice {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+  padding: 24px;
+  border: 1px dashed currentColor;
+  line-height: 2;
+  min-height: 155px;
+  border-radius: 16px;
+  text-align: left;
+  white-space: pre-line;
+  background: #b7b5791c;
+  color: inherit;
+}
+.flipPractice svg {
+  flex: none;
+}
+.sampleScene .cmActions {
+  margin-top: 14px;
+}
+[data-reading="night"] .sampleSide {
+  background: #253939;
+  color: #fffbec;
+}
+@media (max-width: 720px) {
+  .sampleScene {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sampleScene .sampleSide button {
+    display: inline-flex;
+    width: auto;
+    font-size: 13px;
+    padding: 6px 10px;
+  }
+  .sampleSide p,
+  .sampleSide .courseArt {
+    display: none;
+  }
+  .sampleSide h2 {
+    margin-bottom: 0;
+  }
+  .sampleScene {
+    gap: 10px;
+  }
+}

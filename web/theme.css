@@ -1,0 +1,536 @@
+/* Shared palette and interaction states for the reading room and the local studio. */
+:root {
+  --picture: url("/art/summer.webp");
+  --sea: url("/art/sea.webp");
+  --sunset: url("/art/sunset.webp");
+  --night: url("/art/night.webp");
+  --paper: #f8f7f0;
+  --sheet: #fffefa;
+  --ink: #142f29;
+  --green: #145945;
+  --muted: #587069;
+  --mint: #e4efe4;
+  --line: #dedfd4;
+  --sun: #ffdc7d;
+  --seal: #b54123;
+  --display: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  --decel: cubic-bezier(0.22, 1, 0.36, 1);
+  --lift: 0 12px 32px #1a39260e, 0 2px 6px #1a392608;
+  color: var(--ink);
+  background: var(--paper);
+  font:
+    15px/1.65 "Segoe UI",
+    "PingFang SC",
+    "Microsoft YaHei UI",
+    sans-serif;
+}
+@keyframes pageIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+:where(button, a, summary) {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+button:not(:disabled),
+a,
+summary {
+  transition:
+    transform 0.5s var(--decel),
+    color 0.3s var(--decel),
+    background-color 0.3s var(--decel),
+    box-shadow 0.3s var(--decel);
+}
+button:disabled {
+  cursor: not-allowed;
+}
+:is(button:not(:disabled), .primary, .welcomeActions a):active {
+  transform: translateY(1px);
+}
+:is(a, button, input, select, summary, textarea):focus-visible {
+  outline: 3px solid #29745e;
+  outline-offset: 3px;
+}
+::selection {
+  background: #ffdf89;
+  color: #18372b;
+}
+h1,
+h2 {
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+:is(.learn, .app) h1,
+.learn h2,
+.editionDialog h2 {
+  font-family: var(--display);
+  font-weight: 700;
+  letter-spacing: 0.015em;
+}
+.learn h2 {
+  font-size: 24px;
+}
+.learn,
+.app {
+  color: var(--ink);
+  background: var(--paper);
+}
+/* Navigation */
+.siteHeader,
+.app > header {
+  background: var(--sheet);
+  border-bottom: 1px solid var(--line);
+  position: relative;
+  z-index: 5;
+}
+.siteRow,
+.siteTools,
+.wordmark,
+.studioLink,
+.siteFoot {
+  display: flex;
+  align-items: center;
+}
+.siteRow {
+  width: min(1280px, 92%);
+  min-height: 76px;
+  margin: auto;
+  justify-content: space-between;
+  gap: 24px;
+}
+.siteHeader a,
+.siteFoot a {
+  color: inherit;
+  text-decoration: none;
+}
+.wordmark {
+  letter-spacing: -1px;
+  font:
+    bold 28px/1.1 Georgia,
+    "Times New Roman",
+    serif;
+  gap: 8px;
+  white-space: nowrap;
+}
+.wordmark svg {
+  width: 40px;
+  height: 36px;
+  transition: transform 0.5s var(--decel);
+}
+.homeLink:hover svg,
+.brand:hover svg {
+  transform: translate(2px, -3px) rotate(-5deg);
+}
+.siteHeader nav {
+  margin: 0;
+  height: auto;
+  gap: clamp(18px, 2.3vw, 40px);
+  white-space: nowrap;
+  overflow: visible;
+}
+.siteHeader summary {
+  list-style: none;
+  cursor: pointer;
+}
+.siteHeader summary::-webkit-details-marker {
+  display: none;
+}
+.desktopLinks > a {
+  display: flex;
+  align-items: center;
+  position: relative;
+  min-height: 44px;
+  font-weight: 500;
+  gap: 6px;
+}
+.desktopLinks > a:is(:hover, [aria-current]) {
+  color: var(--green);
+}
+.desktopLinks > a[aria-current]::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  height: 4px;
+  width: 24px;
+  border-radius: 90% 30%;
+  transform: rotate(-4deg);
+  background: var(--seal);
+  left: calc(50% - 12px);
+}
+.progressAccount {
+  position: relative;
+}
+.siteTools .progressAccountBody {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 12px);
+  z-index: 2;
+  padding: 12px;
+  border-radius: 16px;
+  background: var(--sheet);
+  color: var(--ink);
+  box-shadow:
+    0 16px 60px #14382b24,
+    0 2px 7px #17392410;
+  border: 1px solid var(--line);
+  animation: pageIn 0.3s var(--decel);
+}
+.studioLink:hover {
+  color: var(--green);
+  background: var(--mint);
+}
+.siteTools {
+  gap: 16px;
+  font-size: 14px;
+}
+.studioLink {
+  gap: 4px;
+  padding: 8px;
+  border-radius: 10px;
+  font-weight: 500;
+}
+.studioLink svg {
+  width: 15px;
+}
+.siteTools .progressAccount {
+  margin: 0;
+}
+.siteTools .progressAccount summary {
+  max-width: clamp(128px, 15vw, 215px);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  padding: 11px 16px;
+  border-radius: 32px;
+  color: var(--sheet);
+  background: var(--green);
+  font-weight: 500;
+}
+.siteTools .progressAccountBody {
+  padding: 20px;
+  width: min(420px, 90vw);
+  margin: 0;
+  max-height: calc(100dvh - 108px);
+  overflow: auto;
+}
+.progressAccountActions button {
+  color: var(--green);
+}
+.siteTools .progressAccountBody p:first-child {
+  margin-top: 0;
+}
+.siteTools .progressAccountBody form {
+  box-shadow: none;
+  flex-wrap: wrap;
+  padding: 16px;
+  gap: 12px;
+}
+.siteTools .progressAccountBody input {
+  width: 100%;
+  min-width: 0;
+}
+.siteTools .progressAccountBody label {
+  width: 100%;
+}
+.openMenu {
+  display: none;
+  color: inherit;
+  justify-content: center;
+  height: 44px;
+  width: 40px;
+}
+.openMenu svg {
+  width: 24px;
+  height: 24px;
+}
+.welcome .openMenu:hover {
+  color: var(--sun);
+}
+.siteFoot {
+  gap: 20px;
+  border-top: 1px solid var(--line);
+}
+.siteFoot .wordmark {
+  font-size: 20px;
+  color: var(--green);
+}
+.siteFoot svg {
+  width: 30px;
+}
+/* Sheets for navigation, previews and account entry */
+body:has(.editionDialog[open]) {
+  overflow: hidden;
+}
+.editionDialog {
+  width: min(440px, 92vw);
+  max-width: 100%;
+  max-height: 90svh;
+  padding: 0;
+  border-radius: 24px;
+  border: 0;
+  background: var(--sheet);
+  color: var(--ink);
+  box-shadow: 0 30px 120px #0003;
+  overscroll-behavior: contain;
+}
+.editionDialog[open] {
+  animation: pageIn 0.28s var(--decel);
+}
+.editionDialog::backdrop {
+  background: #061a18a3;
+  backdrop-filter: blur(6px);
+}
+.dialogSheet {
+  position: relative;
+}
+.editionDialog .dismiss {
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  background: var(--sheet);
+  border-radius: 50%;
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 1;
+  width: 36px;
+  height: 36px;
+}
+.editionDialog .dismiss:hover {
+  background: var(--sun);
+}
+.dialogArt {
+  width: 100%;
+  height: 144px;
+  display: flex;
+  align-items: center;
+  padding: 32px;
+  background: var(--green) var(--picture) center 57% / cover;
+  color: white;
+  font:
+    bold 28px Georgia,
+    serif;
+}
+img.dialogArt {
+  object-fit: cover;
+  padding: 0;
+  background: none;
+}
+.dialogContent {
+  padding: 28px 32px 32px;
+}
+.dialogContent h2 {
+  font-size: 28px;
+  margin: 0 0 8px;
+}
+.dialogContent p {
+  font-size: 14px;
+  line-height: 1.8;
+}
+.dialogContent form {
+  display: block;
+  margin-top: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+.dialogContent label {
+  font-size: 14px;
+  font-weight: 600;
+}
+.dialogContent label span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+  border-radius: 12px;
+  border: 1px solid #c2cbbf;
+  padding: 14px;
+  color: var(--muted);
+  background: white;
+}
+.dialogContent label span:focus-within {
+  outline: 2px solid var(--green);
+}
+.dialogContent input {
+  min-width: 0;
+  width: 100%;
+  outline: none;
+  cursor: text;
+  color: var(--ink);
+  font-weight: 400;
+  font-size: 16px;
+}
+.dialogContent .primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 16px;
+  color: white;
+  width: 100%;
+  border-radius: 32px;
+  min-height: 48px;
+  text-decoration: none;
+  margin-top: 24px;
+}
+.editionDialog :is(a, button):focus-visible {
+  outline-color: var(--seal);
+  outline-offset: 2px;
+}
+.dialogContent .modeLink {
+  font-size: 14px;
+  color: var(--green);
+  margin: 16px auto 0;
+  font-weight: 600;
+}
+.sampleLesson {
+  width: min(520px, 92vw);
+}
+.sampleLesson small {
+  display: block;
+  color: var(--green);
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+.sampleTask {
+  background: var(--mint);
+  border-radius: 12px;
+  font-size: 14px;
+  padding: 16px;
+  margin-top: 16px;
+}
+.sampleTask strong {
+  display: block;
+  margin-bottom: 4px;
+}
+.editionDialog.mobileMenu {
+  width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  border-radius: 0;
+  margin: 0;
+  background: var(--paper);
+}
+.mobileMenu .dialogSheet {
+  padding: 24px;
+  min-height: 100%;
+}
+.mobileMenu .dismiss {
+  top: 20px;
+  right: 20px;
+  border: 1px solid var(--line);
+}
+.siteHeader .mobileMenu nav {
+  display: grid;
+  gap: 4px;
+  padding: 32px 0;
+  color: var(--ink);
+  font-size: 18px;
+}
+.mobileMenu nav > a,
+.mobileMenu summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 4px;
+  border-bottom: 1px solid var(--line);
+}
+.mobileMenu nav > a[aria-current] {
+  color: var(--seal);
+  font-weight: 600;
+}
+@media (max-width: 1130px) {
+  .learn .siteRow {
+    gap: 16px;
+  }
+  .learn .siteHeader nav {
+    gap: 16px;
+  }
+  .siteTools {
+    gap: 6px;
+  }
+  .learn .desktopLinks,
+  .learn .siteTools {
+    font-size: 14px;
+  }
+  .wordmark {
+    font-size: 24px;
+  }
+  .wordmark svg {
+    width: 34px;
+  }
+}
+@media (max-width: 1000px) {
+  .learn .desktopLinks,
+  .learn .siteTools > .studioLink {
+    display: none;
+  }
+  .learn .openMenu {
+    display: flex;
+  }
+  .siteTools .progressAccountBody {
+    right: -44px;
+  }
+}
+@media (max-width: 840px) {
+  .welcome .desktopLinks {
+    display: none;
+  }
+  .welcome .openMenu {
+    display: flex;
+  }
+  .siteRow {
+    min-height: 66px;
+  }
+  .siteTools .progressAccount summary {
+    padding: 9px 12px;
+    font-size: 13px;
+    max-width: 150px;
+  }
+  .wordmark {
+    gap: 4px;
+  }
+  .dialogContent {
+    padding: 24px;
+  }
+  .dialogArt {
+    height: 124px;
+  }
+}
+@media (max-width: 385px) {
+  .siteRow,
+  .learn .siteRow {
+    gap: 4px;
+  }
+  .siteTools .progressAccount summary {
+    max-width: 122px;
+    padding: 9px;
+    font-size: 12px;
+  }
+  .wordmark {
+    font-size: 21px;
+  }
+  .wordmark svg {
+    width: 28px;
+  }
+  .openMenu {
+    width: 32px;
+  }
+  .siteTools .progressAccountBody {
+    right: -34px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

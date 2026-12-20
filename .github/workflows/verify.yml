@@ -1,0 +1,90 @@
+name: Verify ClipMind
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  application:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Restore frontend dependencies
+        run: npm ci --prefix web
+      - name: Typecheck and build both editions
+        run: npm run build --prefix web
+      - run: python web/offline.py
+      - name: Check install icons, offline edition and frontend budgets
+        run: python evaluation/check_frontend.py
+      - name: Unit tests and packaging
+        run: mvn -B clean verify
+      - name: Check retrieval quality without a paid API or model install
+        run: python evaluation/compare_search.py --lexical-only --gate
+      - name: Check voluntary feedback scoring and privacy
+        run: python evaluation/check_trial.py
+      - name: Browser journeys on disposable storage
+        run: python evaluation/check_journeys.py
+      - name: Pause, reload and resume an upload
+        run: python evaluation/check_transfer_ui.py
+      - name: Interview walkthrough on an isolated classroom
+        run: python demo.py --check
+      - name: Play both offline portfolio recordings and check chapter jumps
+        run: |
+          python evaluation/showcase.py
+          node web/check-showcase.mjs
+      - name: Preserve failed UI views
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ui-failures
+          path: |
+            local/build/preview/*failure.jpeg
+            local/search-results.json
+            target/surefire-reports/TEST-*.xml
+          if-no-files-found: ignore
+          retention-days: 3
+
+  classroom:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Build and run the local container
+        run: docker compose up --build -d
+      - name: Register, recreate the container and sign back in
+        run: |
+          export CLASSROOM_TEST_PASSWORD="$(python3 -c 'import secrets; print(secrets.token_hex(12))')"
+          python3 evaluation/check_classroom.py register
+          docker compose up -d --force-recreate
+          python3 evaluation/check_classroom.py login
+      - if: failure()
+        run: docker compose logs --tail=80
+      - if: always()
+        run: docker compose down --volumes

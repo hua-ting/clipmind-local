@@ -1,0 +1,262 @@
+.learn .noCourse > img {
+  border-radius: 50% 50% 48% 52%;
+  object-fit: cover;
+}
+.learn .cmAlert {
+  max-width: 94vw;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1000px) {
+  .learn .cmAlert,
+  .learn .ops .cmHero [role="status"]:not(:empty) {
+    bottom: calc(78px + env(safe-area-inset-bottom));
+  }
+}
+/* The platform uses the same five destinations at both breakpoints. */
+.pocketNav,
+.learn .desktopLinks > a > svg,
+.learn .mobileMenu nav > a:not(.studioLink) > svg {
+  display: none;
+}
+.areaSignal {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  top: 8px;
+  right: -7px;
+  border-radius: 50%;
+  background: var(--seal);
+}
+.learn .sectionLinks {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 9px;
+  margin: 0 0 21px;
+  padding: 0 0 15px;
+  border-bottom: 1px solid var(--line);
+}
+.learn .sectionLinks a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 7px 15px;
+  border-radius: 24px;
+  font-size: 14px;
+  color: var(--muted);
+  text-decoration: none;
+}
+.learn .sectionLinks a:hover,
+.learn .sectionLinks a[aria-current] {
+  background: var(--mint);
+  color: var(--green);
+  font-weight: 600;
+}
+.sectionLinks b {
+  color: var(--seal);
+  font-size: 12px;
+}
+.nextStep,
+.preferences .cmPanel {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.learn .nextStep {
+  border: 1px solid var(--line);
+  background: var(--sheet);
+  border-radius: 20px;
+  margin: 0 0 20px;
+  padding: 15px 24px;
+}
+.nextStep > div:nth-child(2),
+.preferences .cmPanel > div {
+  flex: 1;
+  min-width: min(100%, 190px);
+}
+.nextStep .todaySeal,
+.learn .nextStep .primary,
+.preferences .cmPanel a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.nextStep .todaySeal {
+  color: var(--green);
+  font-weight: 600;
+  font-size: 14px;
+  padding-right: 22px;
+  border-right: 1px solid var(--line);
+}
+.todaySeal svg {
+  color: var(--seal);
+  width: 21px;
+}
+.learn .nextStep h2,
+.learn .preferences h2 {
+  font-size: 19px;
+  margin: 0;
+}
+.learn .nextStep p,
+.preferences .cmPanel p {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 4px 0 0;
+}
+.learn .nextStep .primary {
+  border-radius: 25px;
+  padding: 11px 19px;
+  color: var(--sheet);
+  background: var(--green);
+  font-size: 14px;
+}
+.learn .nextStep a svg {
+  width: 17px;
+  height: 17px;
+}
+.learn .preferences {
+  max-width: 830px;
+  margin: auto;
+}
+.learn .preferences .cmPanel {
+  margin-top: 18px;
+}
+.worksShelf .cmTile :is(audio, img) {
+  max-width: 100%;
+}
+.worksShelf .cmTile img {
+  border-radius: 14px;
+  object-fit: contain;
+  max-height: 280px;
+}
+.worksShelf .cmTile {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.learn .worksShelf .cmHero {
+  background-image:
+    linear-gradient(90deg, #0a2827ec, #122b2c94 52%, #17343312),
+    url("/art/sketch.webp");
+  background-position: 50% 57%;
+  background-size: cover;
+}
+.worksShelf .cmHero a {
+  color: #ffe3a0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .learn .sectionLinks a,
+  .pocketNav a {
+    transition:
+      background-color 0.18s,
+      color 0.18s;
+  }
+  .learn .pocketNav [aria-current] svg {
+    transform: translateY(-1px);
+  }
+  .learn .courseCard:hover {
+    transform: translateY(-2px);
+  }
+}
+@media (max-width: 1000px) {
+  .learn:has(.pocketNav) {
+    padding-bottom: calc(76px + env(safe-area-inset-bottom));
+  }
+  html:has(.pocketNav) {
+    scroll-padding-bottom: calc(78px + env(safe-area-inset-bottom));
+  }
+  .learn .pocketNav {
+    position: fixed;
+    height: auto;
+    gap: 0;
+    margin: 0;
+    z-index: 4;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    padding: 6px 2% calc(6px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+    background: var(--sheet);
+    box-shadow: 0 -6px 28px #13251f09;
+  }
+  .learn .pocketNav a {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    gap: 4px;
+    color: var(--muted);
+    font-size: 12px;
+    text-decoration: none;
+  }
+  .learn .pocketNav svg {
+    width: 21px;
+    height: 21px;
+    stroke-width: 1.8;
+  }
+  .learn .pocketNav [aria-current] {
+    color: var(--green);
+    font-weight: 700;
+  }
+  .learn .pocketNav [aria-current]:before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 46px;
+    height: 27px;
+    background: var(--mint);
+    border-radius: 32px;
+    z-index: -1;
+  }
+  .pocketNav .areaSignal,
+  .mobileMenu .areaSignal {
+    right: calc(50% - 18px);
+    top: 4px;
+  }
+  .mobileMenu a {
+    position: relative;
+  }
+  .learn .sectionLinks {
+    gap: 4px 2px;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+  }
+  .learn .sectionLinks a {
+    font-size: 13px;
+    padding: 6px 10px;
+  }
+}
+@media (max-width: 600px) {
+  .learn .nextStep {
+    padding: 15px 16px;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .nextStep > div:nth-child(2) {
+    min-width: 125px;
+  }
+  .nextStep .todaySeal {
+    width: 100%;
+    border: none;
+    font-size: 13px;
+  }
+  .learn .nextStep p {
+    font-size: 12px;
+  }
+  .learn .nextStep .primary {
+    font-size: 13px;
+    padding: 10px 12px;
+  }
+  .learn .nextStep h2 {
+    font-size: 17px;
+  }
+}

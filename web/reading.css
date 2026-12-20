@@ -1,0 +1,551 @@
+/* Shared reading controls */
+.readingStatus {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 12px;
+  padding: clamp(28px, 6vw, 88px) 16px;
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+}
+.readingStatus > svg {
+  color: var(--green);
+  width: 38px;
+  height: 38px;
+}
+.readingStatus i {
+  height: 10px;
+  width: min(380px, 84%);
+  border-radius: 10px;
+  background: linear-gradient(100deg, var(--line), var(--mint), var(--line));
+  background-size: 200%;
+}
+.readingStatus i:last-child {
+  width: min(260px, 60%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .readingStatus i {
+    animation: loadBook 1.6s infinite linear;
+  }
+}
+@keyframes loadBook {
+  to {
+    background-position: 200% 0;
+  }
+}
+.learn .siteTools .progressAccount summary {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (max-width: 1130px) {
+  .learn .siteTools .progressAccount summary {
+    max-width: 155px;
+  }
+}
+@media (max-width: 500px) {
+  .learn .siteTools .progressAccount summary {
+    font-size: 0;
+    gap: 0;
+    width: 36px;
+    height: 36px;
+    justify-content: center;
+    padding: 0;
+  }
+}
+.readingLight,
+.learn .readerTop .readingLight:not(.backLearn) {
+  display: grid;
+  place-items: center;
+  flex: 0 0 36px;
+  height: 36px;
+  background: var(--mint);
+  color: var(--green);
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+}
+.readingLight:hover {
+  transform: rotate(-12deg);
+}
+.readerTop .readingLight {
+  margin-left: auto;
+}
+.learn .syllabus:not(.wide) .reader {
+  --pad: clamp(26px, 3.5vw, 48px);
+  min-width: 0;
+  padding: 0 var(--pad) var(--pad);
+}
+.learn .chapterHeading {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: end;
+  min-height: clamp(158px, 15vw, 207px);
+  margin: 0 calc(-1 * var(--pad)) 26px;
+  padding: 30px var(--pad) 10px;
+  border-radius: 16px 16px 0 0;
+  background: #0f2f29;
+  overflow: hidden;
+}
+.learn .chapterHeading:after,
+.learn .chapterHeading .courseArt {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.learn .chapterHeading:after {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(45deg, #061d1cf5, #071c2399 52%, transparent);
+}
+.learn .reader .chapterHeading h1 {
+  margin: 6px 0 10px;
+  color: #fffdf6;
+  font-size: clamp(23px, 2.5vw, 32px);
+}
+.learn .reader .chapterHeading small {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--sun);
+}
+.chapterHeading nav {
+  width: 100%;
+  margin: 0;
+  gap: 8px;
+}
+.chapterHeading nav button {
+  flex: 1;
+  min-height: 30px;
+  justify-content: center;
+}
+.chapterHeading nav span {
+  width: 100%;
+  height: 4px;
+  background: #ffffff69;
+  border-radius: 3px;
+  transition: transform 0.4s var(--decel);
+}
+.chapterHeading nav [data-done="true"] span {
+  background: #fff;
+}
+.chapterHeading nav button[aria-current] span {
+  background: var(--sun);
+}
+.chapterHeading nav button:hover span {
+  transform: scaleY(1.75);
+}
+.learn .reader .askHere {
+  background: var(--mint);
+  color: var(--green);
+  padding: 12px 16px;
+  border-radius: 26px;
+  font-weight: 600;
+  font-size: 15px;
+  margin: 20px 0;
+}
+.askHere svg:last-child {
+  transition: transform 0.3s var(--decel);
+}
+.askHere:hover svg:last-child {
+  transform: translateX(4px);
+}
+@keyframes drawerIn {
+  from {
+    transform: translateX(40px);
+    opacity: 0.4;
+  }
+}
+.editionDialog.studyDrawer {
+  inset: 0 0 0 auto;
+  margin: 0;
+  width: min(540px, 100vw);
+  height: 100dvh;
+  max-height: 100dvh;
+  background: var(--paper);
+  border-radius: 22px 0 0 22px;
+  animation: drawerIn 0.35s var(--decel);
+}
+.studyDrawer::backdrop {
+  backdrop-filter: none;
+  background: #081a224d;
+}
+.studyDrawer .dialogSheet {
+  padding: 0 clamp(16px, 3vw, 30px) 28px;
+  min-width: 0;
+}
+.studyDrawer .drawerTitle {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 18px 48px 14px 0;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.studyDrawer .dialogSheet .dismiss {
+  position: fixed;
+  right: 16px;
+  top: 16px;
+  z-index: 3;
+  border: 1px solid var(--line);
+}
+.studyDrawer .qaLayout > aside {
+  padding: 16px;
+}
+.studyDrawer .qaLayout > aside button.qaHistory {
+  border: 1px solid var(--line);
+  padding: 10px 12px;
+}
+.studyDrawer .qaLayout > aside button.qaHistory svg {
+  margin: 0;
+}
+.studyDrawer .qaLayout,
+.studyDrawer .cmFields {
+  display: block;
+}
+.studyDrawer .cmFields > label {
+  margin-bottom: 10px;
+}
+.studyDrawer .qa .cmSpread h1,
+.studyDrawer .drawerTitle h2 {
+  font-size: 21px;
+  margin: 0;
+}
+.studyDrawer .cm {
+  margin-top: 16px;
+}
+.studyDrawer .qa .cmPanel {
+  margin: 12px 0;
+}
+.studyDrawer .cm.qaPreview .cmHero > * {
+  max-width: 100%;
+}
+.studyDrawer textarea {
+  resize: vertical;
+}
+.studyDrawer .cm fieldset {
+  margin: 0;
+}
+.learn .itinerary {
+  margin: 24px 0 14px;
+  background:
+    linear-gradient(0deg, #061c2beb, #0733399e),
+    var(--sea) center 48% / cover;
+  border-radius: 18px;
+  padding: 20px 0 12px;
+  color: white;
+}
+.itinerary > div:first-child {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 0 clamp(14px, 3vw, 32px);
+  font-size: 14px;
+  color: var(--sun);
+}
+.learn .itinerary h2 {
+  color: #fffefa;
+  font-size: 20px;
+  margin: 0;
+}
+.itinerary .cmMap {
+  position: relative;
+  gap: 0;
+  align-items: stretch;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  padding: 16px 0 12px;
+  scrollbar-color: #fffc #0003;
+  scrollbar-width: thin;
+}
+.cmMap button {
+  position: relative;
+  flex: 1 0 172px;
+  flex-direction: column;
+  scroll-snap-align: start;
+  padding: 0 12px;
+  gap: 5px;
+  color: #fffefa;
+  isolation: isolate;
+}
+.cmMap button:nth-child(even) {
+  padding-top: 48px;
+}
+.cmMap .trail {
+  position: absolute;
+  top: 15px;
+  left: 50%;
+  width: 100%;
+  height: 60px;
+  stroke: #ffffffa6;
+  stroke-width: 2;
+  fill: none;
+  pointer-events: none;
+}
+.cmMap button:nth-child(even) .trail {
+  top: 15px;
+}
+.cmMap .done .trail {
+  stroke: #99e2bf;
+}
+.cmMap span {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  color: white;
+  background: #153948;
+  border: 2px solid #cddeda;
+  font-weight: 650;
+  z-index: 1;
+  transition: transform 0.4s var(--decel);
+}
+.cmMap .done span {
+  background: #9be5bb;
+  color: #153731;
+}
+.cmMap button[aria-current] span {
+  background: var(--sun);
+  border-color: var(--sun);
+  color: #112f36;
+  box-shadow: 0 0 0 7px #ffdc7d36;
+}
+.cmMap strong {
+  margin-top: 7px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.cmMap button:hover span {
+  transform: translateY(-4px);
+}
+.cmMap small {
+  color: #cce0e5;
+}
+.cmMap [aria-current] small {
+  color: var(--sun);
+}
+.journal {
+  --picture: var(--night);
+}
+.journalGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.journalGrid .cmPanel {
+  margin: 0 0 15px;
+}
+.dayTiles {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+.cm .dayTiles button {
+  width: 100%;
+  padding: 0;
+  min-height: 36px;
+  background: var(--paper);
+  color: var(--muted);
+  border-color: transparent;
+}
+.cm .dayTiles [data-level="1"] {
+  background: #c9e3be;
+  color: #194439;
+}
+.cm .dayTiles [data-level="2"] {
+  background: #78b893;
+  color: #122f23;
+}
+.cm .dayTiles [data-level="3"] {
+  background: #275d48;
+  color: #fff;
+}
+.dayTiles button[aria-pressed="true"] {
+  outline: 2px solid var(--seal);
+  outline-offset: 1px;
+}
+.journalLine {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(36px, 30%) 44px;
+  gap: 10px;
+  align-items: center;
+  font-size: 14px;
+}
+.journalLine b {
+  text-align: right;
+  font-weight: 500;
+}
+.journalLine progress {
+  width: 100%;
+  margin: 0;
+}
+.timeNotes {
+  margin: 18px 0;
+  background: var(--sheet);
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  padding: 18px;
+}
+.timeNotes > div,
+.timeEdit > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.timeNotes > div:first-child {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.timeNotes button:not(.primary) {
+  color: var(--green);
+  min-height: 36px;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 600;
+}
+.timeEdit > div {
+  justify-content: flex-end;
+}
+.timeNotes .timeEdit {
+  display: block;
+  margin-top: 12px;
+}
+.timeNotes textarea {
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  width: 100%;
+  border-radius: 12px;
+  font: inherit;
+  padding: 10px;
+  resize: vertical;
+  margin: 6px 0;
+}
+.timePin {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 12px;
+}
+.timePin[aria-current] {
+  background: var(--mint);
+}
+.timePin p {
+  font-size: 15px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  flex: 1;
+}
+.timePin button[aria-label] {
+  min-width: 32px;
+}
+@media (max-width: 850px) {
+  .journalGrid {
+    display: block;
+  }
+  .learn .syllabus:not(.wide) .reader {
+    --pad: 20px;
+  }
+  .timeNotes {
+    padding: 12px;
+  }
+  .timeNotes .timePin {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+  }
+  .timePin p {
+    grid-row: 2;
+    grid-column: 1/-1;
+  }
+  .timePin button:first-child {
+    justify-self: start;
+  }
+}
+@media (max-width: 570px) {
+  .learn .siteTools {
+    gap: 3px;
+  }
+  .learn .siteTools .progressAccount summary {
+    max-width: 116px;
+  }
+  .studyDrawer.editionDialog {
+    border-radius: 0;
+  }
+  .app .top {
+    gap: 6px;
+  }
+  .app .top .primary {
+    padding: 8px 10px;
+  }
+  .itinerary .cmMap {
+    display: grid;
+    gap: 0;
+    padding: 14px;
+  }
+  .cmMap button,
+  .cmMap button:nth-child(even) {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 3px 12px;
+    text-align: left;
+    align-items: center;
+    padding: 12px 0;
+  }
+  .cmMap span {
+    grid-row: 1/3;
+  }
+  .cmMap strong {
+    margin: 0;
+  }
+  .cmMap .trail {
+    display: none;
+  }
+  .cmMap button:not(:last-child):before {
+    content: "";
+    position: absolute;
+    height: 100%;
+    left: 20px;
+    top: 50%;
+    border-left: 2px dashed #fff8;
+  }
+  .cmMap button.done:before {
+    border-left-style: solid;
+  }
+}
+@media (max-width: 410px) {
+  .learn .siteTools .progressAccount summary {
+    font-size: 0;
+    width: 34px;
+    height: 34px;
+    justify-content: center;
+    gap: 0;
+    padding: 0;
+  }
+  .learn .wordmark {
+    font-size: 20px;
+  }
+  .learn .siteRow {
+    gap: 5px;
+  }
+  .app .brand .wordmark {
+    font-size: 19px;
+  }
+  .app .top .primary {
+    font-size: 13px;
+  }
+  .dayTiles {
+    gap: 4px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .editionDialog.studyDrawer[open] {
+    animation: none;
+  }
+}

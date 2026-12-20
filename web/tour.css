@@ -1,0 +1,739 @@
+/* Reading order is the scroll order. All examples work without animations. */
+.frontPage {
+  --cream: #fffbee;
+}
+.welcome .desktopLinks a[aria-current] {
+  color: #fff;
+}
+.welcome .desktopLinks > a:is(:hover, [aria-current]) {
+  color: #fff8db;
+}
+.gallery {
+  position: relative;
+}
+.scrollCue {
+  position: absolute;
+  left: 50%;
+  top: 14px;
+  transform: translateX(-50%);
+  color: var(--cream);
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  flex-direction: column;
+  gap: 6px;
+  text-shadow: 0 1px 4px #0009;
+}
+button.scrollCue:hover {
+  color: var(--sun);
+}
+button.scrollCue:not(:disabled):active {
+  transform: translateX(-50%) translateY(2px);
+}
+.scrollCue svg {
+  width: 22px;
+  height: 22px;
+  animation: drift 2.6s cubic-bezier(0.45, 0, 0.3, 1) infinite;
+}
+@keyframes drift {
+  50% {
+    transform: translateY(6px);
+  }
+}
+.tour {
+  --wideSpace: clamp(80px, 9vw, 164px);
+  background: var(--paper);
+}
+.tour h2 {
+  font: 650 clamp(36px, 3.7vw, 72px)/1.38 var(--display);
+  letter-spacing: 0.01em;
+}
+.tour p {
+  line-height: 1.95;
+  font-size: clamp(16px, 1.2vw, 20px);
+  margin: 24px 0;
+}
+.storyWidth {
+  width: min(87.2%, 1536px);
+  margin: auto;
+}
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  letter-spacing: 0.22em;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: var(--seal);
+}
+.eyebrow::before {
+  content: "";
+  width: 32px;
+  height: 3px;
+  background: currentColor;
+  border-radius: 100% 25%;
+  transform: rotate(-6deg);
+}
+.storyLink {
+  display: inline-flex;
+  gap: 12px;
+  align-items: center;
+  color: var(--green);
+  font-weight: 600;
+  font-size: 16px;
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+  padding: 6px 0;
+}
+.storyLink svg {
+  width: 20px;
+  height: 20px;
+  transition: transform 0.4s var(--decel);
+}
+.storyLink:hover svg {
+  transform: translateX(5px);
+}
+.tourRoute,
+.sharedNotes {
+  padding: var(--wideSpace) 0;
+  position: relative;
+  z-index: 1;
+}
+:is(.tourRoute, .sharedNotes)::before,
+:is(.tourRoute, .sharedNotes)::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  left: 0;
+  width: 100%;
+  height: clamp(26px, 3.8vw, 72px);
+  background: var(--paper);
+  mask: url("./paper-edge.svg") center / 100% 100% no-repeat;
+}
+:is(.tourRoute, .sharedNotes)::before {
+  bottom: calc(100% - 1px);
+}
+:is(.tourRoute, .sharedNotes)::after {
+  top: calc(100% - 1px);
+  transform: rotate(180deg);
+}
+.sharedNotes::before,
+.sharedNotes::after {
+  scale: -1 1;
+}
+.tourRoute {
+  text-align: center;
+}
+.tourRoute::before {
+  height: min(4vh, 3.8vw, 56px);
+}
+.flightTrail {
+  position: absolute;
+  top: 0;
+  right: 4%;
+  width: min(27%, 470px);
+  height: auto;
+  pointer-events: none;
+}
+.traveller {
+  transform: translate(54px, 151px);
+}
+.tourRoute p {
+  text-wrap: balance;
+}
+.tourRoute .eyebrow {
+  justify-content: center;
+}
+.tourRoute .eyebrow:after {
+  content: "";
+  width: 32px;
+  height: 3px;
+  border-radius: 100% 25%;
+  background: currentColor;
+  transform: rotate(-6deg);
+}
+.narrowBreak {
+  display: none;
+}
+.routePicker,
+.questionSample > div:first-child {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.routePicker button,
+.questionSample button {
+  min-height: 40px;
+  border: 1px solid #bac9bd;
+  border-radius: 32px;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 8px 18px;
+}
+.routePicker button[aria-pressed="true"] {
+  color: var(--cream);
+  background: var(--green);
+  border-color: transparent;
+}
+.routePicker button[aria-pressed="false"]:hover {
+  background: var(--mint);
+}
+.lessonPrints {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  gap: clamp(16px, 2vw, 40px);
+  margin: 64px 0 48px;
+}
+.lessonPrints li {
+  position: relative;
+  width: 32%;
+  display: flex;
+  --sweep: 46%;
+  --slope: -3deg;
+  transform: rotate(var(--slope));
+}
+.lessonPrints li:nth-child(2) {
+  --sweep: 0%;
+  --slope: 1.5deg;
+}
+.lessonPrints li:nth-child(3) {
+  --sweep: -46%;
+  --slope: 3.5deg;
+}
+.lessonPrints a {
+  text-decoration: none;
+  background: var(--sheet);
+  color: inherit;
+  width: 100%;
+  border-radius: 6px;
+  box-shadow:
+    0 8px 24px #3c332710,
+    0 2px 6px #3d321d14;
+  padding: clamp(8px, 1vw, 16px);
+  animation: pageIn 0.5s var(--decel);
+}
+.lessonPrints a:is(:hover, :focus-visible) {
+  transform: translateY(-12px) rotate(calc(-1 * var(--slope)));
+  box-shadow: 0 20px 40px #3c33271a;
+  color: var(--green);
+}
+.lessonPrints a img {
+  aspect-ratio: 1.62;
+  object-fit: cover;
+}
+.lessonPrints a div {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 16px 8px 8px;
+  text-align: left;
+}
+.lessonPrints a span {
+  font:
+    22px Georgia,
+    serif;
+  color: var(--seal);
+}
+.lessonPrints a strong {
+  font: 700 clamp(16px, 1.45vw, 24px)/1.55 var(--display);
+}
+.lessonPrints p {
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.75;
+  margin: 8px;
+}
+.paintedChapter {
+  isolation: isolate;
+  position: relative;
+  overflow: clip;
+  background: #081d34;
+  color: var(--cream);
+}
+.chapterArt,
+.paintedChapter:after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.paintedChapter:after {
+  z-index: -1;
+  content: "";
+  background: linear-gradient(90deg, #01162fd9, #01162f91 35%, transparent 69%);
+}
+.paintedChapter .storyWidth:not(footer) {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding: clamp(80px, 8vw, 144px) 0;
+}
+.storyText {
+  width: min(47%, 620px);
+}
+.paintedChapter p,
+.paintedChapter .storyLink {
+  color: inherit;
+}
+.paintedChapter .eyebrow {
+  color: var(--sun);
+}
+.questionSample {
+  color: var(--ink);
+  border-radius: 16px;
+  background: var(--sheet);
+  padding: 24px 28px;
+  text-align: left;
+}
+.questionSample > div:first-child {
+  justify-content: flex-start;
+}
+.questionSample > div:last-child {
+  animation: pageIn 0.4s var(--decel);
+}
+.questionSample button {
+  border: 0;
+  background: var(--paper);
+  min-height: 34px;
+  padding: 6px 16px;
+  font-size: 14px;
+}
+.questionSample button:is([aria-pressed="true"], :hover) {
+  background: #e5edf9;
+  color: #194675;
+}
+.questionSample h3 {
+  display: block;
+  font-size: 18px;
+  margin: 16px 0 8px;
+}
+.questionSample p {
+  color: var(--muted);
+  font-size: 15px;
+  margin: 8px 0 12px;
+  line-height: 1.85;
+}
+.questionSample a {
+  color: #284e83;
+  text-decoration: none;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 14px;
+}
+.questionSample a:hover {
+  text-decoration: underline;
+}
+.deepDive .storyLink {
+  margin-top: 24px;
+}
+.sharedNotes .storyWidth {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6%;
+}
+.notePainting {
+  position: relative;
+  width: 49%;
+  aspect-ratio: 1.08;
+  display: grid;
+  align-items: end;
+  justify-items: center;
+  margin-bottom: 32px;
+}
+.notePainting .noteArt {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  --origin: 84% center;
+  border-radius: 48% 48% 4px 4px;
+}
+.paperStack {
+  width: min(75%, 435px);
+  position: relative;
+  transform: translateY(14%) rotate(-4deg);
+}
+.paperStack:before,
+.memoryPage {
+  box-shadow:
+    0 8px 36px #2e180423,
+    0 2px 4px #45290617;
+  border-radius: 10px;
+}
+.paperStack:before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: #ffdd9e;
+  transform: rotate(9deg);
+}
+.memorySample {
+  position: relative;
+  perspective: 1100px;
+  text-align: left;
+  display: block;
+  width: 100%;
+}
+.memoryFold {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 0.76s cubic-bezier(0.21, 0.75, 0.25, 1);
+}
+.memoryPage {
+  display: grid;
+  grid-area: 1/1;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  gap: 16px;
+  padding: clamp(20px, 2vw, 40px);
+  width: 100%;
+  background: #fffcf0;
+}
+.memorySample[aria-pressed="true"] .memoryFold,
+.memoryPage:nth-child(2) {
+  transform: rotateY(180deg);
+}
+.memoryPage:nth-child(2) {
+  background: #fff4d2;
+}
+.memorySample:hover {
+  transform: translateY(-6px) rotate(3deg);
+}
+.memoryPage > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--seal);
+  font-size: 14px;
+}
+.memorySample strong {
+  font: 700 clamp(17px, 1.55vw, 24px)/1.6 var(--display);
+  min-height: 4.8em;
+}
+.memoryPage > span:last-child {
+  justify-self: end;
+}
+.nightfall {
+  background: #1e172d;
+}
+.nightfall:after {
+  background:
+    linear-gradient(90deg, #1a1327dc, transparent 80%),
+    linear-gradient(transparent 64%, #130f1ffd);
+}
+.nightfall .storyWidth:not(footer) {
+  min-height: 74svh;
+}
+.nightfall .storyText {
+  width: auto;
+}
+.nightfall p {
+  margin-bottom: 32px;
+}
+.nightfall footer {
+  color: var(--cream);
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  border-top: 1px solid #fff4;
+  padding: 32px 0 48px;
+}
+.nightfall .wordmark {
+  margin-right: auto;
+}
+.nightfall footer :is(a, button) {
+  color: inherit;
+  text-decoration: none;
+  font-size: 14px;
+}
+.nightfall footer :is(a, button):hover {
+  color: var(--sun);
+}
+/* Native scrolling with compositor-driven transforms. No wheel interception or JS scroll loop. */
+@keyframes chapterIncoming {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes paintDepth {
+  from {
+    transform: translateY(-7%) scale(1.15);
+  }
+  to {
+    transform: translateY(7%) scale(1.15);
+  }
+}
+@keyframes printOpen {
+  from {
+    transform: translate(var(--sweep, 0%), 78px) rotate(calc(var(--slope) * -2))
+      scale(0.91);
+    opacity: 0.08;
+  }
+  to {
+    transform: rotate(var(--slope));
+    opacity: 1;
+  }
+}
+@keyframes coverDepth {
+  to {
+    transform: translateY(14%);
+    opacity: 0.15;
+  }
+}
+@keyframes brushIn {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes trace {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes glide {
+  from {
+    offset-distance: 0%;
+  }
+  to {
+    offset-distance: 100%;
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .tourRoute {
+      view-timeline-name: --routes;
+    }
+    .tourRoute::before {
+      animation: brushIn linear both;
+      animation-timeline: --routes;
+      animation-range: entry 0% entry 18%;
+    }
+    @supports (offset-path: url("#flightPath")) {
+      .frontPage[data-still="false"] .traveller {
+        transform: none;
+        offset-path: url("#flightPath");
+        offset-rotate: 0deg;
+        animation: glide both;
+      }
+      #flightPath {
+        stroke-dasharray: 1;
+        animation: trace both;
+      }
+      #flightPath,
+      .frontPage[data-still="false"] .traveller {
+        animation-timing-function: cubic-bezier(0.3, 0.1, 0.25, 1);
+        animation-timeline: --routes;
+        animation-range: entry 2% entry 83%;
+      }
+    }
+    .reveal,
+    .paintedChapter .storyText,
+    .notePainting {
+      animation: chapterIncoming both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 65%;
+    }
+    .lessonPrints li {
+      animation: printOpen cubic-bezier(0.12, 0.66, 0.23, 1) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+    }
+    .chapterArt {
+      animation: paintDepth linear both;
+      animation-timeline: view();
+    }
+    .welcome {
+      overflow: clip;
+      view-timeline-name: --cover;
+    }
+    .canvas {
+      animation: coverDepth linear both;
+      animation-timeline: --cover;
+      animation-range: exit 0% exit 100%;
+    }
+  }
+}
+@media (max-width: 1100px) {
+  .scrollCue {
+    left: 45%;
+  }
+  .storyText {
+    width: 50%;
+  }
+  .notePainting {
+    aspect-ratio: 0.8;
+  }
+  .paperStack {
+    width: 85%;
+  }
+}
+@media (max-width: 940px) {
+  .scrollCue {
+    display: none;
+  }
+  .storyWidth {
+    width: 90%;
+  }
+  .storyText {
+    width: 55%;
+  }
+  .tour h2 {
+    font-size: 34px;
+  }
+  .tourRoute p {
+    font-size: 15px;
+  }
+  .lessonPrints a div {
+    margin-inline: 4px;
+    gap: 6px;
+  }
+  .lessonPrints p {
+    margin: 4px;
+    font-size: 13px;
+  }
+  .notePainting {
+    aspect-ratio: 0.7;
+  }
+  .sharedNotes .storyWidth {
+    gap: 4%;
+  }
+}
+@media (max-width: 760px) {
+  .flightTrail {
+    width: min(36%, 170px);
+    right: 1%;
+  }
+  .tour {
+    --wideSpace: 72px;
+  }
+  .storyWidth {
+    width: 87.6%;
+  }
+  .narrowBreak {
+    display: block;
+  }
+  .tour h2 {
+    font-size: clamp(28px, 7vw, 36px);
+  }
+  .tour p {
+    font-size: 15px;
+    margin: 16px 0 24px;
+  }
+  .eyebrow {
+    font-size: 13px;
+    margin-bottom: 16px;
+  }
+  .routePicker button {
+    font-size: 13px;
+    padding: 6px 12px;
+  }
+  .lessonPrints {
+    margin: 40px auto 32px;
+    gap: 24px;
+    flex-direction: column;
+    align-items: center;
+    max-width: 430px;
+  }
+  .lessonPrints li:nth-child(n) {
+    --sweep: 0%;
+    width: 96%;
+  }
+  .lessonPrints a {
+    padding: 12px;
+  }
+  .lessonPrints a img {
+    aspect-ratio: 2.45;
+  }
+  .lessonPrints li:nth-child(3) {
+    --slope: -2deg;
+  }
+  .lessonPrints p {
+    margin: 8px;
+    font-size: 14px;
+  }
+  .storyText {
+    width: 100%;
+  }
+  .paintedChapter .storyWidth:not(footer) {
+    min-height: 0;
+    padding: clamp(280px, 78vw, 410px) 0 64px;
+  }
+  .paintedChapter .chapterArt {
+    height: clamp(420px, 112vw, 640px);
+    --origin: 84% center;
+    animation: none;
+  }
+  .paintedChapter:after {
+    background: linear-gradient(
+      transparent 16%,
+      #081d34 clamp(420px, 112vw, 620px)
+    );
+  }
+  .questionSample {
+    padding: 20px;
+  }
+  .questionSample p {
+    margin: 8px 0 16px;
+  }
+  .questionSample a {
+    font-size: 13px;
+  }
+  .questionSample button {
+    padding: 8px 14px;
+  }
+  .sharedNotes .storyWidth {
+    flex-direction: column-reverse;
+    gap: 32px;
+  }
+  .notePainting {
+    width: 95%;
+    max-width: 440px;
+    aspect-ratio: 0.96;
+  }
+  .memoryPage > span {
+    font-size: 12px;
+  }
+  .nightfall:after {
+    background: linear-gradient(
+      transparent 16%,
+      #1e172d clamp(420px, 112vw, 620px)
+    );
+  }
+  .nightfall footer {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .nightfall .wordmark {
+    width: 100%;
+  }
+  .nightfall footer :is(a, button) {
+    font-size: 12px;
+    gap: 4px;
+  }
+}
+@media (max-width: 760px) and (min-height: 700px) {
+  .scrollCue {
+    display: flex;
+    top: auto;
+    bottom: 13px;
+    left: 50%;
+    font-size: 0;
+    gap: 0;
+  }
+  .scrollCue svg {
+    width: 18px;
+  }
+}

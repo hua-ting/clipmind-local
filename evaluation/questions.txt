@@ -1,0 +1,32 @@
+py0|51,60|写代码只需要一个文本编辑器
+py0|80|What is the CLI interface?
+py0|242|Python 从上到下解释代码
+py0|423,429,435|在屏幕输出内容也算副作用吗
+py0|483|Don't get discouraged if your first program doesn't work
+py0|564|左括号没有闭合的错误
+ai1|123,155,1112|Harry visited either Hagrid or Dumbledore but never both
+ai1|327|命题符号代表一个句子
+ai1|424|P 为假的时候，非 P 就是真的
+ai1|548|When are P and Q both true in the truth table?
+ai1|603|至少有一个操作数为真
+ai1|780|The premise is true but the conclusion is false
+ai1|901,925|模型如何给命题符号赋予真假值
+ai1|1141|Deriving new sentences from old ones
+py5|303|直接导入平方函数
+py5|601|Writing fewer lines of code for testing
+py5|1261|红色字母 F 表示测试失败
+py5|1384|把加法改成乘法
+py5|1501|A function with well-defined input and output
+py5|1743|把一个大测试拆成多个测试
+cache|6|什么是缓存击穿
+cache|13|用互斥锁控制同时访问的请求
+cache|28|缓存雪崩
+cache|44|布隆过滤器怎么用
+cache|52,56|数据库更新后怎么处理缓存
+cache|66|监控命中率和查询延迟
+queue|5|发送邮件为什么要放到后台处理
+queue|17|消费者何时确认消息
+queue|32,35|如何避免重复扣款
+queue|48|指数退避
+queue|53|死信队列
+queue|66,74|任务积压了什么时候该增加消费者

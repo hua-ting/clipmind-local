@@ -1,0 +1,33 @@
+.progressAccount {
+  margin: 14px 0;
+  color: var(--green);
+}
+.progressAccount summary,
+.progressAccountActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.progressAccount summary {
+  cursor: pointer;
+  font-weight: 600;
+  width: max-content;
+}
+.progressAccountActions {
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.progressAccountActions button {
+  font-weight: 600;
+}
+.progressAccountBody {
+  width: min(640px, 100%);
+  margin-top: 10px;
+  padding: 12px 16px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.progressAccountBody form {
+  margin-top: 10px;
+}

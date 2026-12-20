@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ClipMind · 免费短课与学习路线</title>
+    <meta
+      name="description"
+      content="从免费短课开始，跟随社区学习路线，用知识卡片复习，向 AI 提问并回到课程原文。"
+    />
+    <meta property="og:title" content="ClipMind · 保持好奇，世界就是课堂" />
+    <meta property="og:image" content="/art/summer.webp" />
+    <meta name="theme-color" content="#113c32" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/mark-192.png" />
+    <script>
+      if (
+        (!location.hash || location.hash === "#welcome") &&
+        !location.search
+      ) {
+        const cover = document.createElement("link");
+        cover.rel = "preload";
+        cover.as = "image";
+        cover.href = "/art/summer.webp";
+        cover.fetchPriority = "high";
+        document.head.append(cover);
+      }
+    </script>
+    <link rel="icon" href="/mark.svg" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/bootstrap.tsx"></script>
+  </body>
+</html>

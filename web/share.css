@@ -1,0 +1,70 @@
+.shareTrigger {
+  color: var(--green);
+  font-weight: 600;
+  padding: 6px 0;
+}
+.shareDialog {
+  width: min(560px, 92vw);
+  max-height: 88vh;
+  color: inherit;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 20px clamp(14px, 4vw, 28px);
+}
+.shareDialog::backdrop {
+  background: #122c27a3;
+}
+.shareHeading,
+.shareActions,
+.shareCheck {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.shareHeading {
+  justify-content: space-between;
+}
+.shareHeading button,
+.shareActions button:not(.primary) {
+  color: var(--green);
+}
+.shareField {
+  display: grid;
+  gap: 6px;
+  margin: 12px 0;
+  font-size: 14px;
+}
+.shareDialog textarea,
+.shareDialog input[type="text"] {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--paper);
+  color: inherit;
+  font: inherit;
+  cursor: text;
+}
+.shareDialog textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+.shareCheck {
+  gap: 8px;
+}
+.shareCheck input {
+  accent-color: var(--green);
+}
+.shareActions {
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+.shareDialog [role="status"] {
+  min-height: 1.5em;
+}
+.noteShareActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}

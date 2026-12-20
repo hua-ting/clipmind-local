@@ -1,0 +1,3 @@
+new upload OK 4 新样本
+dedup + range 206 OK
+restart with missing index: recovered; transcript unchanged

@@ -1,0 +1,426 @@
+/* Discover and orientation. */
+@media (min-height: 521px) {
+  html:has(.learn) {
+    scroll-padding-top: 82px;
+  }
+  .learn > .siteHeader {
+    position: sticky;
+    top: 0;
+  }
+}
+.learn .siteRow,
+.learn main.wrap {
+  width: min(1216px, 92%);
+}
+.learn .siteRow {
+  gap: 16px;
+  min-height: 72px;
+}
+.learn .desktopLinks {
+  margin: 0;
+  gap: 26px;
+}
+.learn .siteTools {
+  gap: 10px;
+}
+.siteTools .helpLink {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex: none;
+  color: var(--green);
+  border-radius: 50%;
+}
+.siteTools .helpLink:hover {
+  background: var(--mint);
+}
+.siteTools .helpLink svg {
+  width: 20px;
+}
+.learn .studioLink {
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  padding: 8px 14px;
+}
+.learn .learnHero {
+  padding: clamp(26px, 3vw, 40px) clamp(28px, 4vw, 58px);
+  margin: 0;
+  border-radius: 22px 22px 0 0;
+  background-position: 50% 53%;
+}
+.learn .learnHero h1 {
+  font-size: clamp(30px, 3vw, 43px);
+  line-height: 1.4;
+}
+.learn .learnHero p {
+  margin: 8px 0 20px;
+}
+.learn .learnHero .learnSearch {
+  padding-block: 6px;
+  box-shadow: 0 4px 22px #0917131c;
+}
+.startHere {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 17px;
+  font-size: 14px;
+  color: #fffdf3;
+}
+.learnHero .startHere a {
+  font-weight: 550;
+  color: inherit;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  margin: 0;
+}
+.learnHero .startHere a:first-child {
+  color: #ffdf91;
+}
+.learnHero .startHere a:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.learn .learnHero:not(:has(+ .cm .cmPaths)) {
+  border-radius: 22px;
+  margin-bottom: 24px;
+}
+.learn .learnHero + .cm:has(.cmPaths) {
+  margin: 0;
+}
+.learn .cm .cmPaths {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  padding: 16px 12px;
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: 0 0 22px 22px;
+  margin: 0 0 32px;
+}
+.learn .cm .cmPaths > a {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  gap: 1px 16px;
+  background: none;
+  box-shadow: none;
+  transform: none;
+  border: none;
+  border-radius: 0;
+  padding: 4px 24px;
+}
+.learn .cm .cmPaths > a + a {
+  border-left: 1px solid var(--line);
+}
+.learn .cm .cmPaths > a :first-child {
+  margin: 0;
+}
+.learn .cm .cmPaths > a strong {
+  color: var(--ink);
+  font:
+    650 16px/1.6 "Microsoft YaHei UI",
+    sans-serif;
+}
+.learn .cm .cmPaths > a:hover strong {
+  color: var(--green);
+}
+.learn .cm .cmPaths > a span {
+  color: var(--muted);
+}
+.learn .cm .cmPaths > a svg:last-child {
+  width: 17px;
+  color: var(--green);
+}
+.learn .resume button:only-child {
+  max-width: none;
+}
+.learn .catalogHead {
+  margin: 30px 0 16px;
+}
+.learn .categories {
+  margin-bottom: 20px;
+  gap: 9px;
+}
+.learn .categories button {
+  padding: 8px 17px;
+}
+.learn .catalogGrid {
+  gap: clamp(16px, 1.6vw, 24px);
+  align-items: stretch;
+}
+.learn .courseOpen {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+}
+.learn .courseOpen img.courseArt {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2;
+  object-fit: cover;
+}
+.learn .courseCard {
+  border-radius: 18px;
+}
+.learn .courseCard .cardCopy {
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.learn .courseCard .cardCopy h3 {
+  font-size: 18px;
+  line-height: 1.55;
+  min-height: 0;
+  margin: 5px 0 16px;
+  text-wrap: balance;
+}
+.learn .courseCard .cardCopy > div {
+  margin-top: auto;
+}
+.learn .cardCopy small span {
+  margin: 0 2px;
+  color: inherit;
+}
+.learn .courseCard .cardCopy small {
+  font-size: 12px;
+  letter-spacing: 0.03em;
+}
+.nextShelf {
+  margin: -10px auto 36px;
+  text-align: center;
+}
+.nextShelf button {
+  display: inline-flex;
+  gap: 16px;
+  border-radius: 30px;
+  border: 1px solid var(--line);
+  background: var(--sheet);
+  padding: 10px 24px;
+  color: var(--green);
+  font-weight: 600;
+}
+.nextShelf button:hover {
+  background: var(--mint);
+}
+.handbook {
+  max-width: 1040px;
+  margin: 32px auto 70px;
+}
+.handbook a {
+  color: var(--green);
+  text-decoration: none;
+}
+.handbook h1 {
+  font-size: clamp(26px, 3.4vw, 38px);
+  margin: 20px 0 8px;
+}
+.handbook > p {
+  max-width: 720px;
+  line-height: 1.85;
+  color: var(--muted);
+}
+.handbookLayout {
+  margin: 28px auto;
+  display: grid;
+  grid-template-columns: minmax(205px, 1fr) minmax(0, 3fr);
+  gap: 32px;
+  align-items: start;
+}
+.handbookLayout [role="group"] {
+  display: grid;
+  gap: 6px;
+}
+.handbookLayout button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  border-radius: 12px;
+  padding: 10px 18px;
+  color: var(--muted);
+}
+.handbookLayout button:is(:hover, [aria-pressed="true"]) {
+  background: var(--mint);
+  color: var(--green);
+  font-weight: 600;
+}
+.handbookLayout button svg {
+  width: 19px;
+}
+.handbookLayout article {
+  border-radius: 22px;
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.handbookLayout article > img {
+  display: block;
+  width: 100%;
+  height: clamp(135px, 15vw, 210px);
+  object-fit: cover;
+}
+.handbookLayout article > div {
+  padding: clamp(22px, 3vw, 38px);
+}
+.handbook h2 {
+  font: 700 clamp(22px, 2.2vw, 28px)/1.45 var(--display);
+}
+.handbook .primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--sheet);
+  border-radius: 26px;
+  padding: 11px 22px;
+}
+.handbook .primary svg {
+  width: 18px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .handbook article,
+  .learn main.wrap {
+    animation: pageIn 0.45s var(--decel);
+  }
+}
+@media (max-width: 1150px) {
+  .learn .desktopLinks {
+    gap: 16px;
+  }
+  .learn .siteRow {
+    gap: 10px;
+  }
+  .learn .siteTools {
+    gap: 5px;
+  }
+  .learn .studioLink {
+    padding-inline: 10px;
+  }
+  .learn .cm .cmPaths > a {
+    padding: 4px 14px;
+    gap: 1px 10px;
+  }
+}
+@media (max-width: 960px) {
+  .learn .cm .cmPaths > a span,
+  .learn .cm .cmPaths > a svg:last-child {
+    display: none;
+  }
+  .learn .cm .cmPaths > a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .learn .cm .cmPaths > a svg:first-child {
+    width: 34px;
+    height: 34px;
+    padding: 7px;
+  }
+  .learn .courseCard .cardCopy h3 {
+    font-size: 16px;
+  }
+}
+@media (max-width: 760px) {
+  .learn .siteRow {
+    min-height: 62px;
+  }
+  .learn .learnHero {
+    padding: 26px 22px;
+  }
+  .learn .cm .cmPaths {
+    padding: 12px 2px;
+    margin-bottom: 24px;
+  }
+  .learn .cm .cmPaths > a {
+    padding: 3px 2px;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .learn .cm .cmPaths > a strong {
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .learn .categories {
+    gap: 7px;
+  }
+  .learn .categories button {
+    font-size: 13px;
+    padding: 7px 13px;
+  }
+  .learn .courseCard .cardCopy {
+    padding: 13px;
+  }
+  .learn .courseCard .cardCopy small {
+    letter-spacing: 0;
+  }
+  .handbookLayout {
+    display: block;
+    margin-top: 18px;
+  }
+  .handbookLayout [role="group"] {
+    display: flex;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .handbookLayout button {
+    padding: 7px 12px;
+    gap: 6px;
+    min-height: 39px;
+    font-size: 13px;
+  }
+  .handbookLayout button svg {
+    width: 16px;
+  }
+  .handbookLayout article > div {
+    padding: 20px 16px;
+  }
+}
+@media (max-width: 530px) {
+  .learn .siteTools .helpLink {
+    display: none;
+  }
+  .learn .learnHero h1 {
+    font-size: clamp(21px, 6.25vw, 30px);
+  }
+  .learn .learnHero p {
+    font-size: 13px;
+    margin: 7px 0 16px;
+  }
+  .learn .startHere {
+    font-size: 13px;
+  }
+  .learn .categories {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .learn .categories button {
+    display: flex;
+    justify-content: center;
+    padding: 6px 2px;
+  }
+  .learn .catalogGrid {
+    gap: 12px;
+  }
+  .learn .courseCard .cardCopy {
+    padding: 12px 10px;
+  }
+  .learn .courseCard .cardCopy h3 {
+    font-size: 15px;
+    margin-bottom: 10px;
+  }
+  .learn .courseCard .cardCopy small {
+    font-size: 11px;
+  }
+  .learn .courseCard .cardCopy > div {
+    font-size: 11px;
+    gap: 3px;
+  }
+  .learn .courseCard .cardCopy i {
+    margin-inline: 2px;
+  }
+}

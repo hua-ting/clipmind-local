@@ -1,0 +1,16 @@
+{
+  "id": "/",
+  "name": "ClipMind · 短课与学习路线",
+  "short_name": "ClipMind",
+  "lang": "zh-CN",
+  "description": "动手学一节短课，把灵感收进知识花园。",
+  "start_url": "/#discover",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f8f7f0",
+  "theme_color": "#113c32",
+  "icons": [
+    { "src": "/mark-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/mark-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

@@ -1,0 +1,186 @@
+.postcard {
+  max-width: 750px;
+  margin: 28px auto;
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  overflow: hidden;
+  color: var(--ink);
+  background: var(--sheet);
+  box-shadow: var(--lift);
+}
+.trialHead {
+  position: relative;
+  isolation: isolate;
+  background: #12352e;
+  color: white;
+}
+.trialHead img,
+.trialHead::after {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.trialHead::after {
+  content: "";
+  background: linear-gradient(96deg, #06271ff2, #162a2540);
+  z-index: -1;
+}
+.trialHead div,
+.trialBody {
+  padding: clamp(20px, 4vw, 40px);
+}
+.learn .trialHead h1 {
+  font: 700 clamp(24px, 4vw, 36px)/1.4 var(--display);
+  margin: 12px 0;
+  color: white;
+}
+.trialHead progress {
+  accent-color: #ffd176;
+  height: 8px;
+  max-width: 100%;
+}
+.trialBody h2 {
+  margin-top: 0;
+  font: 700 clamp(20px, 3vw, 26px)/1.55 var(--display);
+}
+.trialBody p {
+  line-height: 1.9;
+}
+.trialBody button {
+  white-space: normal;
+  height: auto;
+  min-height: 44px;
+}
+.trialBody button[aria-pressed="true"],
+.trialChoices b {
+  background: var(--ink);
+  color: var(--sheet);
+}
+.trialChoices {
+  display: grid;
+  gap: 12px;
+}
+.trialChoices button {
+  justify-content: flex-start;
+  text-align: left;
+  padding: 12px 16px;
+}
+.trialChoices b {
+  border-radius: 50%;
+  flex: none;
+  width: 30px;
+  text-align: center;
+  line-height: 30px;
+}
+.trialBody label,
+.trialBack {
+  display: block;
+  margin-top: 20px;
+}
+.trialBody textarea {
+  width: 100%;
+  min-height: 70px;
+  margin-top: 6px;
+}
+.trialBody .trialAccept {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 15px 0;
+}
+.trialBack {
+  color: var(--muted);
+  width: fit-content;
+}
+.trialTrack {
+  padding: 12px;
+  background: var(--mint);
+  border-radius: 14px;
+}
+.trialTrack div {
+  display: flex;
+  gap: 2px;
+}
+.trialTrack span,
+.trialTrack b {
+  min-width: 0;
+  padding: 8px 0;
+  text-align: center;
+  flex: 1;
+  background: #165647;
+  color: white;
+  border-radius: 6px;
+  font-size: 14px;
+}
+.trialTrack span + span {
+  background: #1b496d;
+}
+.trialTrack b {
+  background: #ffd176;
+  color: #392811;
+  margin-top: 4px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .trialTrack b {
+    transition: margin-left 0.28s ease;
+  }
+}
+.postcard .trialBody button:not(.primary) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--paper);
+  padding: 9px 18px;
+  color: var(--ink);
+  font-weight: 600;
+}
+.postcard .trialChoices button:not(.primary) {
+  justify-content: flex-start;
+  border-radius: 16px;
+}
+.postcard .trialBody button:hover:not(:disabled) {
+  border-color: var(--green);
+}
+.postcard .trialBody button[aria-pressed="true"]:not(.primary) {
+  background: var(--ink);
+  color: var(--sheet);
+}
+.trialBody .cmActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 12px 0 18px;
+}
+.trialBody h3 {
+  margin: 20px 0 8px;
+}
+.trialBody textarea {
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px;
+  font: inherit;
+}
+.trialBody .trialAccept input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--green);
+}
+.trialBody .primary:disabled {
+  opacity: 0.55;
+}
+.trialHead progress::-webkit-progress-value {
+  background: #ffda83;
+}
+.trialHead progress::-webkit-progress-bar {
+  background: #fff6;
+  border-radius: 8px;
+  overflow: hidden;
+}

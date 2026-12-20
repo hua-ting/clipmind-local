@@ -1,0 +1,189 @@
+.customRoutes .backLearn,
+.customHeading,
+.customActions,
+.customRouteList a,
+.customRouteList span,
+.customOrdered li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.customRoutes .backLearn,
+.customRoutes a,
+.customActions button:not(.primary) {
+  color: var(--green);
+}
+.customHeading,
+.customRouteList a,
+.customOrdered li {
+  justify-content: space-between;
+}
+.customHeading,
+.customActions,
+.customOrdered li {
+  flex-wrap: wrap;
+}
+.customRouteList,
+.customOrdered {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.customRouteList a,
+.customOrdered li {
+  border: 1px solid var(--line);
+  background: white;
+  border-radius: 10px;
+  padding: 12px 15px;
+  text-decoration: none;
+}
+.customOrdered li {
+  padding: 9px 12px;
+  overflow-wrap: anywhere;
+}
+.customOrdered .customActions {
+  gap: 4px;
+  margin-left: auto;
+}
+.customOrdered button {
+  padding: 10px;
+  border-radius: 8px;
+}
+.customRouteEditor button svg {
+  display: block;
+}
+.customOrdered button:enabled:hover {
+  background: var(--mint);
+}
+.templateIntroduction {
+  margin-top: 20px;
+  max-width: 680px;
+  overflow-wrap: anywhere;
+}
+.templateIntroduction [role="status"] {
+  color: var(--green);
+}
+.routeTemplate {
+  background: var(--mint);
+  border-radius: 9px;
+  padding: 9px 14px;
+  text-decoration: none;
+  font-weight: 600;
+}
+.routeTemplate:hover {
+  text-decoration: underline;
+}
+form.customRouteEditor {
+  margin: 16px 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.customRouteEditor .customActions label {
+  grid-template-columns: minmax(0, 1fr);
+  flex: 1 1 min(320px, 100%);
+  min-width: 0;
+}
+.customRouteEditor select {
+  min-width: 0;
+}
+.customRouteEditor [role="alert"] {
+  color: #9d321f;
+}
+@media (max-width: 560px) {
+  .customOrdered li {
+    gap: 6px;
+  }
+  .customOrdered .customActions {
+    width: 100%;
+    justify-content: flex-end;
+    border-top: 1px solid var(--line);
+    padding-top: 5px;
+  }
+  .customOrdered button {
+    background: var(--paper);
+    padding: 11px 14px;
+  }
+}
+.customRoutes .routeSteps a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.customProgress {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px 20px;
+  margin: 20px 0;
+}
+.customProgress h2 {
+  font-size: 19px;
+}
+.customProgress progress {
+  min-width: min(240px, 60vw);
+}
+.customProgress a:not(.primary) {
+  color: var(--green);
+}
+.customProgress a.primary {
+  text-decoration: none;
+}
+.routeSteps li.customNext {
+  border-color: #94c3af;
+}
+.routeStepActions {
+  justify-content: flex-end;
+}
+@media (max-width: 560px) {
+  .routeStepActions {
+    grid-column: 2;
+    justify-content: flex-start;
+  }
+}
+.routeLibrary {
+  margin-top: 24px;
+  background: transparent;
+  border: 0;
+}
+.routeLibrary h2 {
+  margin: 0 0 10px;
+}
+.favoriteRouteList li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  border: 1px solid var(--line);
+  background: white;
+  border-radius: 12px;
+  padding: 12px 15px;
+}
+.favoriteRouteList a {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-weight: 600;
+}
+.favoriteRouteList small {
+  display: block;
+  margin-top: 4px;
+}
+.favoriteRouteList button,
+.routeFavorite {
+  color: var(--green);
+}
+.routeFavorite {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 8px 12px;
+}
+.routeFavorite[aria-pressed="true"] {
+  background: var(--mint);
+  border-color: #90bda7;
+}

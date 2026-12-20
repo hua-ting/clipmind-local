@@ -1,0 +1,354 @@
+.labGroup {
+  margin: 18px 0 24px;
+  min-width: 0;
+}
+.microLab,
+.assignment {
+  --wash: color-mix(in srgb, var(--mint) 38%, var(--sheet));
+  border: 1px solid var(--line);
+  border-radius: 19px;
+  background: var(--wash);
+  padding: clamp(14px, 2vw, 25px);
+  font-size: 15px;
+  min-width: 0;
+  container-type: inline-size;
+}
+.labTop,
+.labTop button,
+.labFoot,
+.labFoot button,
+.labFoot > [role="status"],
+.assignment summary,
+.assignment a,
+.scenarioBar,
+.sceneCover,
+.formula,
+.formula label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.labTop strong {
+  font: 700 21px/1.45 var(--display);
+}
+.labTop button {
+  margin-left: auto;
+  font-size: 13px;
+  min-height: 35px;
+}
+.labTop > svg {
+  width: 22px;
+  height: 22px;
+  color: var(--green);
+}
+.learn .reader .labGroup p {
+  font-size: 15px;
+  line-height: 1.7;
+  margin: 10px 0 16px;
+  color: var(--ink);
+}
+.labFoot {
+  gap: 14px;
+  margin-top: 15px;
+  align-items: flex-start;
+}
+.labFoot button,
+.labTop button,
+.microLab .translation,
+.assignment a {
+  color: var(--green);
+  font-weight: 600;
+}
+.labFoot button {
+  min-height: 36px;
+  font-size: 14px;
+}
+.labFoot > [role="status"] {
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  flex: 1;
+  min-width: min(170px, 100%);
+  font-size: 14px;
+  color: var(--muted);
+  padding-top: 6px;
+}
+.labFoot > [data-done="true"] {
+  font-weight: 600;
+  color: var(--green);
+}
+.learn .reader .labGroup .labHint {
+  background: var(--sheet);
+  padding: 12px 15px;
+  border-left: 3px solid var(--sun);
+  border-radius: 3px 12px 12px 3px;
+  margin-bottom: 0;
+}
+.labGroup svg.cameraScene {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  user-select: none;
+  overflow: hidden;
+}
+.cameraScene[data-drag="true"] {
+  cursor: grab;
+  touch-action: pan-y;
+}
+.cameraScene[data-drag="true"]:active {
+  cursor: grabbing;
+}
+.lensSliders {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+  gap: 6px 28px;
+  margin-top: 14px;
+}
+.lensSliders label {
+  font-size: 14px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+}
+.lensSliders label > span {
+  color: var(--green);
+  font-variant-numeric: tabular-nums;
+}
+.learn .reader .lensSliders input {
+  grid-column: 1/-1;
+  margin: 0;
+  accent-color: var(--green);
+  width: 100%;
+  padding: 0;
+  min-width: 0;
+  height: 32px;
+  border: none;
+  background: transparent;
+  cursor: ew-resize;
+}
+.worksheet {
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+}
+.worksheet table {
+  width: 100%;
+  table-layout: fixed;
+  border-spacing: 0;
+  border-radius: 13px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--sheet);
+}
+.worksheet th,
+.worksheet td {
+  padding: 8px 5px;
+  text-align: center;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.worksheet th {
+  background: var(--mint);
+  font-weight: 600;
+  color: var(--green);
+}
+.worksheet thead th:first-child {
+  width: 10%;
+}
+.worksheet td:last-child {
+  padding: 2px 5px;
+  border-right: none;
+}
+.worksheet [data-used="true"] td:last-child {
+  background: color-mix(in srgb, var(--mint) 47%, var(--sheet));
+  box-shadow: inset -3px 0 var(--green);
+}
+.learn .worksheet input {
+  width: 100%;
+  min-width: 0;
+  cursor: text;
+  color: var(--ink);
+  background: var(--sheet);
+  height: 38px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+}
+.learn .worksheet td input {
+  text-align: right;
+}
+.worksheet small {
+  display: block;
+  font-size: 13px;
+  margin-top: 10px;
+  color: var(--muted);
+}
+.formula {
+  margin-top: 14px;
+  padding: 9px 12px;
+  border-radius: 13px;
+  background: var(--sheet);
+  gap: 12px;
+}
+.formula label {
+  flex: 1;
+  min-width: min(270px, 100%);
+  font-weight: 600;
+  color: var(--green);
+}
+.formula input {
+  flex: 1;
+  font:
+    14px/1.4 Consolas,
+    monospace;
+}
+.formula output {
+  font-weight: 700;
+  color: var(--green);
+}
+.scenarioBar {
+  margin-bottom: 12px;
+}
+.scenarioBar button,
+.replyList button {
+  display: block;
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 9px 16px;
+  font-size: 14px;
+}
+.scenarioBar button[aria-pressed="true"],
+.replyList button:hover {
+  color: var(--green);
+  background: var(--mint);
+  border-color: var(--green);
+}
+.sceneCover {
+  padding: 20px;
+  justify-content: space-between;
+  border-radius: 13px;
+  color: #fffdf6;
+  background:
+    linear-gradient(90deg, #112e2ce8, #112e2c70),
+    url("/art/english.webp") center 56% / cover;
+  min-height: 84px;
+}
+.sceneCover.airport {
+  background-image:
+    linear-gradient(90deg, #112e2ce8, #112e2c70), url("/art/airfield.webp");
+}
+.sceneCover.hotel {
+  background-image:
+    linear-gradient(90deg, #112e2ce8, #112e2c70), url("/art/hotel.webp");
+}
+.sceneCover strong {
+  font: 700 20px/1.4 var(--display);
+}
+.chatLine {
+  font-size: 17px;
+  max-width: 90%;
+  width: fit-content;
+  padding: 12px 17px;
+  margin-top: 16px;
+  background: var(--sheet);
+  border-radius: 16px 16px 16px 3px;
+  overflow-wrap: anywhere;
+}
+.chatLine.spoken {
+  margin-left: auto;
+  background: var(--green);
+  color: var(--sheet);
+  border-radius: 16px 16px 3px;
+}
+.microLab .translation {
+  padding: 9px 4px;
+  font-size: 13px;
+}
+.replyList {
+  display: grid;
+  gap: 8px;
+  margin: 6px 0;
+}
+.replyList button {
+  text-align: left;
+  font-size: 16px;
+  min-height: 44px;
+}
+.replyList button[aria-pressed="true"] {
+  border-color: var(--seal);
+}
+.assignment {
+  margin-top: 14px;
+  background: var(--sheet);
+}
+.assignment summary {
+  cursor: pointer;
+  color: var(--green);
+  font-weight: 650;
+}
+.assignment summary small {
+  margin-left: auto;
+}
+.assignment label {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.assignment :is(input, textarea) {
+  display: block;
+  font: inherit;
+  max-width: 100%;
+  width: 100%;
+  padding: 9px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  background: var(--paper);
+  min-width: 0;
+}
+.assignment textarea {
+  resize: vertical;
+  cursor: text;
+}
+.assignment a,
+.assignment .primary {
+  margin-top: 15px;
+}
+@container (max-width:360px) {
+  .worksheet table {
+    font-size: 12px;
+  }
+  .worksheet th,
+  .worksheet td {
+    padding: 7px 2px;
+  }
+  .worksheet thead th:first-child {
+    width: 8%;
+  }
+  .learn .worksheet td input {
+    font-size: 14px;
+    padding: 4px;
+  }
+  .formula label {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    width: 100%;
+  }
+  .formula label input {
+    grid-column: 1/-1;
+  }
+  .labFoot > [role="status"] {
+    flex-basis: 100%;
+  }
+  .labFoot {
+    gap: 4px;
+  }
+  .labTop strong {
+    font-size: 17px;
+  }
+  .replyList button {
+    font-size: 15px;
+    border-radius: 14px;
+  }
+}

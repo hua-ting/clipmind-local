@@ -1,0 +1,90 @@
+.recommendations .backLearn,
+.recommendHeading,
+.recommendFilters,
+.recommendSearch,
+.recommendActions,
+.recommendActions a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.recommendations .backLearn,
+.recommendActions a,
+.recommendActions button:not(.primary) {
+  color: var(--green);
+}
+.recommendHeading {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.recommendFilters,
+.recommendActions {
+  flex-wrap: wrap;
+}
+.recommendFilters {
+  margin: 18px 0;
+}
+form.recommendForm {
+  display: grid;
+  gap: 14px;
+  align-items: start;
+  max-width: 680px;
+  padding: 18px;
+}
+.recommendForm label {
+  display: grid;
+  gap: 4px;
+}
+.recommendForm .recommendCheck {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.recommendForm input:not([type="checkbox"]),
+.recommendForm select,
+.recommendForm textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  padding: 8px 10px;
+  border-radius: 8px;
+  color: inherit;
+  font: inherit;
+}
+.recommendForm textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+.recommendSearch,
+.recommendFilters select {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+.recommendSearch input {
+  width: min(220px, 63vw);
+  outline: 0;
+}
+.recommendGrid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.recommendedCourse {
+  padding: 18px;
+  background: white;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.recommendReason {
+  white-space: pre-wrap;
+}
+.recommendActions a {
+  font-weight: 600;
+}
+@media (max-width: 640px) {
+  .recommendGrid {
+    grid-template-columns: 1fr;
+  }
+}

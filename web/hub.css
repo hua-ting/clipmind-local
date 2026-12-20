@@ -1,0 +1,532 @@
+.readerTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.readerTop [aria-pressed] {
+  color: var(--green);
+  background: var(--mint);
+}
+.learn:has(.focusReading) > header,
+.focusReading .syllabus > aside,
+.focusReading .routeContext {
+  display: none;
+}
+.focusReading {
+  margin: 0 auto;
+  max-width: 800px;
+}
+.focusReading .syllabus:not(.wide) {
+  display: block;
+}
+.focusReading .reader {
+  padding: clamp(18px, 5vw, 52px);
+}
+.coursePage.focusReading .reader p {
+  font-size: clamp(17px, 2vw, 19px);
+  line-height: 1.95;
+}
+.studioIntro {
+  padding: clamp(20px, 4vw, 40px);
+  border-radius: 22px;
+}
+.studioIntro p:first-child,
+.studioIntro a {
+  color: var(--green);
+  font-weight: 650;
+}
+.studioIntro h1 {
+  font-size: clamp(24px, 4vw, 38px);
+}
+.studioIntro a {
+  display: inline-block;
+  margin-top: 14px;
+}
+.studioHint {
+  font-size: 14px;
+  margin-bottom: 18px;
+}
+.cmActions,
+.cmSpread,
+.cmTools,
+.cmLine,
+.cmMap,
+.cmPill,
+.cmAlert,
+.cm .primary,
+.cm button,
+.cm label:has(input[type="checkbox"]) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.cmActions,
+.cmSpread,
+.cmTools,
+.cmLine {
+  flex-wrap: wrap;
+}
+.cmSpread,
+.cmTools,
+.cmLine,
+.cmAlert {
+  justify-content: space-between;
+}
+.cm a,
+.cmLine {
+  color: var(--green);
+  text-decoration: none;
+  font-weight: 550;
+}
+.cm {
+  margin: 18px 0 30px;
+  overflow-wrap: anywhere;
+}
+.cm h1 {
+  font-size: clamp(26px, 3vw, 38px);
+  line-height: 1.35;
+  letter-spacing: -0.04em;
+  margin: 12px 0;
+}
+.cm h2 {
+  font-size: 21px;
+  margin: 10px 0;
+}
+.cm h3 {
+  font-size: 17px;
+  display: block;
+  line-height: 1.5;
+}
+.cm h3 a {
+  color: inherit;
+  font-weight: 650;
+}
+.cm p {
+  white-space: pre-line;
+  margin: 5px 0;
+  line-height: 1.8;
+}
+.cm a:hover,
+.cmLine:hover {
+  color: #064937;
+  text-decoration: underline;
+}
+.cm button,
+.cmActions > a,
+.cm .primary,
+.studioPack {
+  min-height: 39px;
+  justify-content: center;
+  color: var(--green);
+  border-radius: 10px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  font-weight: 550;
+  font-size: 14px;
+  background: #fff;
+  max-width: 100%;
+  width: fit-content;
+}
+.cm button:hover,
+.cmActions > a:hover,
+.cm button[aria-pressed="true"],
+.cmActions > a[aria-current] {
+  background: var(--mint);
+  border-color: #98cbb6;
+  color: var(--green);
+  text-decoration: none;
+}
+.cm .primary,
+.studioPack {
+  background: var(--green);
+  color: #fff;
+  border: 1px solid var(--green);
+}
+.cm .primary:hover,
+.studioPack:hover {
+  background: #054c3f;
+  color: white;
+  text-decoration: none;
+}
+.cm button:disabled {
+  cursor: not-allowed;
+}
+.cmPanel,
+.cmTile,
+.cmChapter,
+.cmPaths > a,
+.cmLine,
+.cmEmpty {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 5px 16px #162e2304;
+}
+.cmPanel,
+.cmTile,
+.cmChapter {
+  display: flex;
+  align-items: stretch;
+  flex-direction: column;
+  gap: 12px;
+  padding: clamp(16px, 2.1vw, 28px);
+  min-width: 0;
+}
+.cmPanel,
+.cmChapter {
+  margin: 18px 0;
+}
+.cmPanel h2 {
+  margin: 0;
+}
+.cmTile {
+  padding: 20px;
+  gap: 10px;
+}
+.cmPill {
+  font-weight: 600;
+  color: var(--green);
+  background: var(--mint);
+  font-size: 13px;
+  border-radius: 7px;
+  padding: 4px 9px;
+  width: fit-content;
+}
+.cmTile > .cmActions {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.cmTile .cmActions button,
+.cmTile .cmActions a {
+  font-size: 13px;
+  padding: 7px 10px;
+}
+.cmTile .cmClip {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 3.5em;
+}
+.cmTile img,
+.cmTile audio,
+.cmGenerator img {
+  display: block;
+  max-width: 100%;
+  max-height: 350px;
+  border-radius: 12px;
+  object-fit: contain;
+}
+.cmGrid,
+.cmColumns,
+.cmFields,
+.cmPaths {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(auto-fill, minmax(min(335px, 100%), 1fr));
+  margin: 14px 0 28px;
+}
+.cmColumns,
+.cmFields {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  align-items: start;
+}
+.cmColumns > .cmPanel {
+  height: calc(100% - 36px);
+}
+.cmTools {
+  margin: 24px 0 14px;
+}
+.cmActions {
+  gap: 8px;
+}
+.cm label {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 550;
+  min-width: 0;
+  flex: 1 1 auto;
+  max-width: 100%;
+}
+.cm input:not([type="checkbox"]),
+.cm select,
+.cm textarea {
+  background: white;
+  border: 1px solid #cbdcd3;
+  border-radius: 10px;
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
+  font: inherit;
+  font-weight: 400;
+  padding: 10px 12px;
+  color: inherit;
+  cursor: text;
+}
+.cm textarea {
+  resize: vertical;
+}
+.cm select {
+  cursor: pointer;
+}
+.cm input:focus,
+.cm select:focus,
+.cm textarea:focus {
+  outline: 2px solid #71b7a3;
+  outline-offset: 2px;
+}
+.cm input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--green);
+  flex-shrink: 0;
+}
+.cmTools .cmActions > * {
+  width: auto !important;
+  font-size: 14px !important;
+}
+.cm label:has(input[type="checkbox"]) {
+  justify-content: flex-start;
+  gap: 6px;
+  cursor: pointer;
+  flex: 0 1 auto;
+}
+.cm summary {
+  color: var(--green);
+  cursor: pointer;
+  font-weight: 600;
+}
+.cmGenerator,
+.cmTest,
+.cmChapter details {
+  background: #eff7f1;
+  border: 1px solid #d5e8dc;
+  padding: 16px;
+  border-radius: 12px;
+}
+.cmGenerator fieldset {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  padding: 10px 0;
+  border: none;
+}
+.cmGenerator img {
+  max-height: 220px;
+}
+.cmHero .cmActions,
+.cmHero .cmSpread {
+  margin-top: 18px;
+}
+.cmHero small {
+  font-weight: 650;
+  color: var(--green);
+  letter-spacing: 0.06em;
+}
+.cmHero .primary {
+  margin-top: 10px;
+}
+.cmPaths {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.cmPaths > a {
+  padding: 20px;
+  display: grid;
+  align-items: center;
+  grid-template-columns: 40px 1fr auto;
+  gap: 2px 12px;
+  color: #143d31;
+}
+.cmPaths > a:hover,
+.cmTile:hover {
+  border-color: #88b9a6;
+  text-decoration: none;
+}
+.cmPaths svg:first-child {
+  grid-row: 1/3;
+  width: 40px;
+  height: 40px;
+  padding: 9px;
+  border-radius: 12px;
+  background: #def1e7;
+  color: #076956;
+}
+.cmPaths a:nth-child(2) svg:first-child {
+  background: #fff0d8;
+  color: #99641d;
+}
+.cmPaths a:nth-child(3) svg:first-child {
+  background: #e8ecfc;
+  color: #475f9a;
+}
+.cmPaths span {
+  grid-column: 2/3;
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 13px;
+}
+.cmPaths svg:last-child {
+  grid-column: 3;
+  grid-row: 1/3;
+}
+.cmLine,
+.cmEmpty {
+  padding: 14px 18px;
+  margin: 10px 0;
+}
+.cmPanel .cmLine {
+  margin: 0;
+  border-radius: 12px;
+  font-size: 14px;
+}
+.cmLine span,
+.cmLine small {
+  font-weight: 400;
+  color: var(--muted);
+}
+.cmReading,
+.cmMaker {
+  max-width: 850px;
+  margin: 24px auto;
+}
+.cmReading .cmChapter p {
+  color: #2b443b;
+  font-size: 16px;
+  line-height: 1.95;
+}
+.cmChapter h3 {
+  font-size: 22px;
+}
+.cmChapter details p {
+  padding: 12px 0;
+}
+.cmFields label:first-child {
+  grid-column: 1/-1;
+}
+.cmAlert {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: min(420px, 90vw);
+  color: #fff;
+  background: #733921;
+  padding: 14px 20px;
+  border-radius: 14px;
+  z-index: 100;
+}
+.cm [role="alert"] {
+  color: #9d321f;
+}
+.cmCalendar,
+.cmBars {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+  text-align: center;
+}
+.cmCalendar span {
+  padding: 6px 0;
+  border-radius: 8px;
+}
+.cmCalendar .studied {
+  background: var(--mint);
+  color: var(--green);
+  font-weight: 600;
+}
+.cmCalendar span[aria-current] {
+  outline: 2px solid var(--green);
+}
+.cmBars {
+  align-items: end;
+}
+.cmBars i {
+  width: 55%;
+  display: block;
+  margin: 6px auto;
+  background: #69ad91;
+  border-radius: 6px;
+}
+.cmBars small {
+  font-size: 11px;
+}
+.learn .reader {
+  box-shadow: 0 10px 30px #253d3408;
+}
+.learn .reader > p {
+  line-height: 2;
+}
+.learn .reader .case {
+  border-left: 4px solid #7eb39e;
+}
+.learn .overview {
+  box-shadow: 0 8px 32px #28534007;
+}
+@media (max-width: 950px) {
+  .cmPaths {
+    gap: 9px;
+  }
+  .cmPaths > a {
+    grid-template-columns: 1fr;
+    padding: 14px;
+  }
+  .cmPaths svg:first-child,
+  .cmPaths span {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .cmPaths svg:last-child {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .cmColumns,
+  .cmFields {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .cmFields {
+    gap: 12px;
+  }
+  .cmColumns > .cmPanel {
+    margin: 8px 0;
+    height: auto;
+  }
+  .cmTools .cmActions {
+    margin-bottom: 10px;
+  }
+  .cmGrid {
+    gap: 12px;
+  }
+  .cmLine {
+    font-size: 14px;
+  }
+  .cmPaths {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cmPaths > a {
+    grid-template-columns: 40px 1fr auto;
+    padding: 12px;
+  }
+  .cmPaths svg:first-child {
+    grid-column: 1;
+    grid-row: 1/3;
+  }
+  .cmPaths span {
+    grid-column: 2/3;
+  }
+  .cmPaths svg:last-child {
+    display: block;
+  }
+  .cmActions > a,
+  .cm button {
+    padding: 8px 11px;
+  }
+  .cmAlert {
+    width: 90vw;
+  }
+}

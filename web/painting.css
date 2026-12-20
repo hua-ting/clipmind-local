@@ -1,0 +1,430 @@
+/* The transparent layer carries light and wildlife. The illustration underneath stays intact. */
+.livingArt {
+  overflow: hidden;
+  isolation: isolate;
+}
+.livingArt :where(img, canvas, .artPlay) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.livingArt img {
+  object-fit: cover;
+  object-position: var(--origin, 57% 50%);
+}
+@media (min-width: 761px) and (min-aspect-ratio: 4/5) {
+  .canvas[data-scene="sea"]:after {
+    background:
+      linear-gradient(90deg, #011739b0, #05122c47 42%, transparent 70%),
+      linear-gradient(
+        0deg,
+        #00132c99,
+        transparent 26%,
+        transparent 78%,
+        #05132c80
+      );
+  }
+  .canvas[data-scene="sunset"]:after {
+    background:
+      linear-gradient(90deg, #1a070868, transparent 81%),
+      linear-gradient(
+        0deg,
+        #150d17bd,
+        transparent 20%,
+        transparent 78%,
+        #1e090a88
+      );
+  }
+}
+.livingArt canvas {
+  pointer-events: none;
+  z-index: 1;
+}
+.livingArt .artPlay {
+  border: 0;
+  background: none;
+  display: block;
+  color: #fffbeb;
+  transform: none;
+  z-index: 2;
+  outline: 0;
+  cursor: pointer;
+}
+.frontPage .livingArt .artPlay:active {
+  transform: none;
+}
+.frontPage .artPlay:focus-visible {
+  outline: none;
+}
+.welcome .canvas:after,
+.paintedChapter:after {
+  pointer-events: none;
+}
+.paintedChapter .storyWidth:not(footer) {
+  pointer-events: none;
+}
+.paintedChapter .storyText {
+  pointer-events: auto;
+}
+.livingArt .artHint {
+  position: absolute;
+  left: 67%;
+  top: 54%;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #fff5cbaa;
+  border-radius: 50%;
+  background: #30231644;
+  box-shadow: 0 0 20px #ffdd7380;
+  pointer-events: none;
+  transition: opacity 0.55s var(--decel);
+}
+.livingArt[data-scene="sea"] .artHint {
+  left: 65%;
+  top: 37%;
+}
+.livingArt[data-scene="sunset"] .artHint {
+  left: 72%;
+  top: 32%;
+}
+.livingArt[data-scene="night"] .artHint {
+  left: 69%;
+  top: 51%;
+}
+.artHint:after,
+.artHint:before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  border: 1px solid #fff3bb;
+}
+.artHint i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0 12px 3px #fff6a1;
+}
+.artHint span {
+  font: 600 14px/1.6 var(--display);
+  letter-spacing: 0.12em;
+  position: absolute;
+  left: calc(100% + 12px);
+  white-space: nowrap;
+  background: #14221c9c;
+  backdrop-filter: blur(8px);
+  border-radius: 50px;
+  padding: 5px 12px 5px 14px;
+  text-shadow: 0 1px 3px #12261f;
+  color: #fffbeb;
+}
+.artPlay:focus-visible .artHint {
+  outline: 2px solid white;
+  outline-offset: 5px;
+}
+.livingArt .quietHint,
+.livingArt:not(.canvas) .artHint {
+  opacity: 0;
+}
+.livingArt .artPlay:focus-visible .artHint {
+  opacity: 1;
+}
+.frontPage .motionControl {
+  justify-content: center;
+  height: 40px;
+  width: 40px;
+  padding: 0;
+  border-radius: 50%;
+  color: white;
+  background: #102a2238;
+  border: 1px solid #fffa;
+  backdrop-filter: blur(14px);
+}
+.frontPage .motionControl:hover {
+  background: var(--cream);
+  color: var(--green);
+}
+.motionControl svg {
+  width: 15px;
+  height: 15px;
+  fill: currentColor;
+}
+.frontPage[data-still="true"] *,
+.frontPage[data-still="true"] *::before,
+.frontPage[data-still="true"] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+.chapterRibbon {
+  z-index: 4;
+  position: fixed;
+  top: 50%;
+  right: clamp(8px, 1.5vw, 44px);
+  height: auto;
+  display: grid;
+  gap: 0;
+  width: 32px;
+  transform: translateY(-50%);
+  margin: 0;
+  padding: 6px 0;
+  background: #fffdf1e6;
+  backdrop-filter: blur(8px);
+  border-radius: 18px;
+  box-shadow: 0 4px 20px #17292119;
+  color: var(--green);
+  transition:
+    opacity 0.4s var(--decel),
+    visibility 0.4s var(--decel);
+}
+.chapterRibbon[data-visible="false"] {
+  opacity: 0;
+  visibility: hidden;
+}
+.chapterRibbon button {
+  justify-content: center;
+  padding: 0;
+  width: 100%;
+  height: 36px;
+  border: 0;
+  position: relative;
+}
+.chapterRibbon button:before {
+  content: "";
+  background: #4c665d85;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  transition: transform 0.4s var(--decel);
+}
+.chapterRibbon button:hover:before {
+  transform: scale(1.35);
+  background: var(--seal);
+}
+.chapterRibbon button[aria-current]:before {
+  background: var(--seal);
+  width: 12px;
+  height: 18px;
+  border-radius: 1px;
+  clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 50% 74%, 0 100%);
+}
+.chapterRibbon span {
+  color: var(--ink);
+  background: var(--sheet);
+  position: absolute;
+  right: 40px;
+  padding: 6px 14px;
+  border-radius: 6px;
+  white-space: nowrap;
+  box-shadow: var(--lift);
+  transform: translateX(8px);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.35s var(--decel),
+    transform 0.4s var(--decel);
+}
+.chapterRibbon button:is(:focus-visible, :hover) span {
+  opacity: 1;
+  transform: none;
+}
+@keyframes wakeInk {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.92;
+  }
+  85%,
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+@keyframes paintIn {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes lens {
+  from {
+    scale: 1;
+  }
+  to {
+    scale: 1.04;
+  }
+}
+@keyframes inkStroke {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes leavePage {
+  to {
+    transform: translateY(-8vh) scale(0.95);
+    opacity: 0;
+  }
+}
+@keyframes liftCard {
+  from {
+    transform: translateY(44%) rotate(-13deg);
+  }
+  to {
+    transform: translateY(14%) rotate(-4deg);
+  }
+}
+@keyframes ribbonIn {
+  from {
+    opacity: 0.25;
+    transform: scaleY(0.2);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .chapterRibbon button[aria-current]:before {
+    transform-origin: top;
+    animation: ribbonIn 0.48s var(--decel);
+  }
+  .artHint:after,
+  .artHint:before {
+    animation: wakeInk 2.8s cubic-bezier(0.23, 0.6, 0.42, 0.96) infinite;
+  }
+  .artHint:after {
+    animation-delay: -1.4s;
+  }
+  .canvas img {
+    animation:
+      paintIn 0.7s ease-in-out,
+      lens 15s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
+  }
+  .canvas .previousArt {
+    animation-name: none, lens;
+    animation-play-state: paused;
+  }
+  .livingArt:not(.inView) img,
+  .livingArt:not(.inView) .artHint:before,
+  .livingArt:not(.inView) .artHint:after {
+    animation-play-state: paused;
+  }
+  .invitation h1 svg {
+    animation: inkStroke 0.95s 0.38s var(--decel) both;
+  }
+  .invitation p {
+    animation: pageIn 0.82s 0.13s var(--decel) both;
+  }
+  .invitation .welcomeActions {
+    animation: pageIn 0.84s 0.23s var(--decel) both;
+  }
+  .gallery {
+    animation: pageIn 0.85s 0.38s var(--decel) both;
+  }
+  @supports (animation-timeline: view()) {
+    .welcome .invitation {
+      animation:
+        pageIn 0.82s var(--decel),
+        leavePage linear forwards;
+      animation-timeline: auto, --cover;
+      animation-range:
+        normal,
+        exit 0% exit 70%;
+    }
+    .sharedNotes {
+      view-timeline-name: --notes;
+    }
+    .paperStack {
+      animation: liftCard cubic-bezier(0.16, 0.71, 0.36, 1) both;
+      animation-timeline: --notes;
+      animation-range: entry 12% entry 84%;
+    }
+  }
+}
+@media (max-width: 1000px) {
+  .chapterRibbon {
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    padding: 0;
+    background: none;
+    backdrop-filter: none;
+    border-radius: 0;
+    transform: none;
+    box-shadow: none;
+    pointer-events: none;
+  }
+  .chapterRibbon:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: scaleX(var(--depth, 0));
+    transform-origin: left;
+    background: #c9522b;
+  }
+  .chapterRibbon button {
+    display: none;
+  }
+}
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+  .frontPage .motionControl {
+    width: 34px;
+    height: 34px;
+  }
+  .frontPage .openLogin svg {
+    display: none;
+  }
+  .frontPage .openLogin {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+  .frontPage .livingArt.canvas .artHint {
+    left: 50%;
+    top: 39%;
+  }
+  .artHint span {
+    font-size: 13px;
+  }
+}
+@media (max-width: 385px) {
+  .welcome .siteTools {
+    gap: 3px;
+  }
+  .welcome .wordmark {
+    font-size: 19px;
+  }
+  .welcome .wordmark svg {
+    width: 25px;
+  }
+}
+@media (max-width: 345px) {
+  .welcome .openLogin {
+    font-size: 12px;
+    padding-inline: 7px;
+  }
+  .welcome .wordmark {
+    font-size: 18px;
+  }
+  .welcome .openMenu {
+    width: 26px;
+  }
+  .welcome .openMenu svg {
+    width: 19px;
+  }
+}
+
+@supports not (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .pageVisible :is(.reveal, .storyText, .notePainting) {
+      animation: chapterIncoming 0.84s var(--decel) both;
+    }
+    .pageVisible .lessonPrints li {
+      animation: printOpen 0.94s var(--decel) both;
+    }
+  }
+}

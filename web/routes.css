@@ -1,0 +1,166 @@
+.routeGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+.routeCard {
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  background: white;
+  color: inherit;
+  text-decoration: none;
+}
+.routeCard:hover,
+.routeCard:focus-visible {
+  border-color: var(--green);
+}
+.routeCard > div {
+  padding: 16px;
+}
+.routeCard h2,
+.routeSteps h2 {
+  font-size: 19px;
+}
+.routeCard p {
+  min-height: 3em;
+}
+.routeCard span,
+.routeContext,
+.routeStatus,
+.routeBack {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.routeCard span {
+  justify-content: space-between;
+  color: var(--green);
+  font-weight: 600;
+}
+.routeOverview {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  align-items: stretch;
+  border: 1px solid var(--line);
+  background: white;
+  border-radius: 18px;
+  overflow: hidden;
+}
+.routeOverview .courseArt {
+  height: 100%;
+}
+.routeOverview > div {
+  padding: 24px clamp(16px, 4vw, 48px);
+}
+.routeOverview button {
+  margin-top: 18px;
+}
+.routeOverview progress {
+  max-width: 360px;
+}
+.routeStatus {
+  color: var(--green);
+  margin-top: 18px;
+}
+.routeSteps {
+  margin: 20px 0;
+  display: grid;
+  gap: 12px;
+  list-style: none;
+  padding: 0;
+}
+.routeSteps li {
+  display: grid;
+  align-items: center;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 16px;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: white;
+}
+.routeStep {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  color: var(--green);
+  background: var(--mint);
+  font-weight: 600;
+}
+.routeSteps button {
+  color: var(--green);
+  font-weight: 600;
+}
+.routeContext {
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--mint);
+  color: var(--green);
+  font-size: 14px;
+  gap: 14px;
+}
+.routeContext a,
+.discoverRoutes strong {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+}
+.routeContext a,
+.routeBack,
+.discoverRoutes {
+  color: var(--green);
+}
+.discoverRoutes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  justify-content: space-between;
+  margin: 20px 0;
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  background: white;
+  border-radius: 12px;
+  text-decoration: none;
+}
+.discoverRoutes:hover {
+  background: var(--mint);
+}
+@media (max-width: 960px) {
+  .routeGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 550px) {
+  .routeGrid {
+    gap: 12px;
+  }
+  .routeCard > div {
+    padding: 12px;
+  }
+  .routeCard h2,
+  .routeSteps h2 {
+    font-size: 16px;
+  }
+  .routeOverview {
+    display: block;
+  }
+  .routeOverview .courseArt {
+    height: 130px;
+  }
+  .routeSteps li {
+    padding: 12px;
+    gap: 11px;
+  }
+  .routeStep {
+    width: 27px;
+    height: 27px;
+  }
+  .routeContext {
+    flex-wrap: wrap;
+  }
+}

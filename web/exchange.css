@@ -1,0 +1,204 @@
+.guideFields,
+.readerRating,
+.editionDiff,
+.workLesson,
+.similarNote,
+.sourceNote,
+.studyGuide {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  border-radius: 15px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  padding: clamp(14px, 1.8vw, 22px);
+  color: var(--ink);
+  margin: 8px 0;
+}
+.guideFields {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 1fr 2fr;
+}
+.guideFields label:last-child {
+  grid-column: 1/-1;
+}
+.guideFields legend,
+.sourceNote summary,
+.cm .authorInbox summary {
+  cursor: pointer;
+  font-weight: 650;
+  color: var(--green);
+}
+.guideFields legend {
+  cursor: default;
+}
+.guideFields input,
+.guideFields select,
+.recommendForm .guideFields label {
+  min-width: 0;
+}
+.recommendForm .guideFields :is(input, textarea) {
+  background: var(--sheet);
+}
+.levelLeaf {
+  color: var(--green);
+  padding: 4px 10px;
+  background: var(--mint);
+  border-radius: 16px;
+  margin-left: 10px;
+  font-weight: 600;
+}
+.studyGuide {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 14px;
+  font-size: 14px;
+}
+.studyGuide dd {
+  white-space: pre-line;
+  margin: 0;
+}
+.studyGuide dt {
+  color: var(--green);
+  font-weight: 650;
+}
+.workLesson,
+.editWorkCourse {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  max-width: 100%;
+  font-size: 14px;
+}
+.cmGrid.focusedWork {
+  grid-template-columns: minmax(0, 740px);
+  justify-content: center;
+}
+.cmGrid.focusedWork .cmTile img {
+  max-height: 62vh;
+  object-fit: contain;
+}
+.cm .workLesson a.primary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  background: var(--green);
+  color: var(--sheet);
+  text-decoration: none;
+}
+.cm .workLesson a.primary:hover {
+  transform: translateY(-2px);
+}
+.cm .workLesson a {
+  line-height: 1.6;
+}
+.sourceNote svg,
+.editionDiff svg {
+  height: 19px;
+  width: 19px;
+  vertical-align: middle;
+}
+.editionDiff article {
+  margin-top: 14px;
+}
+.editionDiff article > div,
+.ratingGrid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.editionDiff article p {
+  background: var(--sheet);
+  padding: 12px;
+  border-radius: 10px;
+  border-left: 3px solid var(--seal);
+  white-space: pre-wrap;
+}
+.editionDiff article p + p {
+  border-left-color: var(--green);
+}
+.editionDiff small {
+  display: block;
+  color: var(--muted);
+  font-weight: bold;
+}
+.cm .editionDiff label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.cm .editionDiff select {
+  width: auto;
+}
+.readerRating .ratingGrid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  margin: 15px 0;
+}
+.ratingGrid > div {
+  background: var(--sheet);
+  padding: 14px 10px;
+  border-radius: 12px;
+  font-size: 14px;
+}
+.ratingGrid > div > span {
+  color: var(--seal);
+  font-size: 18px;
+  font-weight: bold;
+}
+.ratingGrid [role="group"] {
+  display: flex;
+  margin-top: 8px;
+  gap: 1px;
+}
+.cm .ratingGrid button {
+  min-width: 0;
+  flex: 1;
+  max-width: 44px;
+  min-height: 38px;
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  padding: 0;
+}
+.cm .ratingGrid button:is(:hover, [aria-pressed="true"]) {
+  background: var(--mint);
+  color: var(--green);
+}
+.cm .ratingGrid svg {
+  width: 19px;
+  height: 19px;
+}
+.similarNote,
+.cm .mySuggestion {
+  border-left: 3px solid var(--seal);
+  padding-left: 14px;
+}
+.cm .authorInbox label {
+  align-items: start;
+  overflow-wrap: anywhere;
+  margin-top: 12px;
+}
+.cm .authorInbox input {
+  margin-top: 5px;
+}
+.cm .authorInbox summary {
+  font-size: 18px;
+}
+@media (max-width: 650px) {
+  .editionDiff article > div,
+  .guideFields {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .recommendations .recommendForm {
+    padding: 12px;
+  }
+  .recommendations .recommendSearch {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .recommendations .recommendSearch input {
+    width: 100%;
+    min-width: 0;
+  }
+}

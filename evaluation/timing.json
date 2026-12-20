@@ -1,0 +1,32 @@
+{
+  "py0": {
+    "id": "5c35ed4e0115d087a8878d26ee7f1c1334427083e1a5a190758adc1165a7f79a",
+    "wall": 34.003,
+    "stages": {
+      "audio": 0.503,
+      "asr": 25.732,
+      "frames": 0.02,
+      "embedding": 7.339
+    }
+  },
+  "ai1": {
+    "id": "4baa27d616788cbf3f4dd29a049ba47f70da40563c15b80ee0b47dfe2a5d02f6",
+    "wall": 64.073,
+    "stages": {
+      "audio": 1.078,
+      "asr": 43.546,
+      "frames": 4.506,
+      "embedding": 14.577
+    }
+  },
+  "py5": {
+    "id": "2e722246ab8c250649657b0f168dca93afb82aee10330ba605cac119e68f0e25",
+    "wall": 119.569,
+    "stages": {
+      "audio": 1.652,
+      "asr": 83.985,
+      "frames": 12.94,
+      "embedding": 20.637
+    }
+  }
+}

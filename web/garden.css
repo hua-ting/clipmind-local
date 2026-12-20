@@ -1,0 +1,233 @@
+.learn[data-page="garden"] {
+  --picture: url("/art/summer.webp");
+  --crop: 61%;
+}
+.garden .cmHero {
+  padding: clamp(26px, 4vw, 52px);
+}
+.garden .cmHero p {
+  margin: 12px 0 22px;
+}
+.garden .cmSpread {
+  margin: 26px 0 16px;
+}
+.garden .cmSpread h2 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.garden .cmSpread span,
+.garden .explain {
+  font-size: 14px;
+  color: var(--muted);
+}
+.garden .cmSpread select {
+  max-width: 100%;
+  width: auto;
+}
+.sprigs,
+.treePanel {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.garden .sprigs a,
+.treePanel {
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  box-shadow: var(--lift);
+  color: var(--ink);
+  text-decoration: none;
+}
+.garden .sprigs a:hover {
+  transform: translateY(-4px);
+  border-color: var(--green);
+  text-decoration: none;
+}
+.sprigs img {
+  width: 100%;
+  height: clamp(110px, 11vw, 175px);
+  object-fit: cover;
+}
+.sprigs a div {
+  padding: 16px 20px;
+}
+.garden .sprigs h3 {
+  font: 700 clamp(17px, 1.4vw, 21px)/1.55 var(--display);
+  margin: 5px 0;
+}
+.garden .sprigs p {
+  font-size: 14px;
+  margin: 0;
+  color: var(--muted);
+}
+.garden .sprigs small,
+.garden .treeInspect small {
+  color: var(--seal);
+}
+.garden .explain {
+  margin: 14px 0 0;
+}
+.garden .explain summary {
+  cursor: pointer;
+  width: fit-content;
+}
+.garden .treePanel {
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  gap: 0;
+}
+.arbor {
+  position: relative;
+  aspect-ratio: 1.2;
+  background:
+    radial-gradient(ellipse at 40% 25%, #fffbea, transparent 70%), #e3eedb;
+  isolation: isolate;
+}
+.arbor:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--picture) center/cover;
+  opacity: 0.08;
+}
+.arbor svg {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+.garden .arbor button {
+  width: max-content;
+  position: absolute;
+  transform: translate(-50%, -50%);
+  max-width: 43%;
+  padding: 10px clamp(9px, 1.2vw, 20px);
+  gap: 7px;
+  display: flex;
+  justify-content: center;
+  font-size: clamp(13px, 1.05vw, 16px);
+  line-height: 1.5;
+  border-radius: 32px;
+  background: var(--sheet);
+  border: 1px solid #82a890;
+  color: var(--ink);
+  box-shadow: 0 6px 24px #203f2f18;
+}
+.garden .arbor button:is(:hover, [aria-pressed="true"]) {
+  outline: 3px solid #d78b42;
+  outline-offset: 3px;
+}
+.garden .arbor button[data-done="true"] {
+  background: var(--green);
+  color: #fff;
+}
+.garden .arbor button svg {
+  position: static;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+.arbor button span {
+  white-space: nowrap;
+  color: var(--seal);
+  font: italic 16px Georgia;
+}
+.treeInspect {
+  padding: clamp(22px, 4vw, 55px);
+}
+.garden .treeInspect small {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.garden .treeInspect h2 {
+  margin: 16px 0;
+}
+.treeInspect .primary {
+  margin-top: 22px;
+}
+.garden .treeInspect strong,
+.garden .treeInspect .needLesson {
+  display: flex;
+  margin: 8px 0;
+  align-items: center;
+  gap: 8px;
+}
+.garden .treeInspect .needLesson {
+  background: transparent;
+  color: var(--green);
+  padding: 4px 0;
+}
+.garden .treeInspect .needLesson svg {
+  width: 17px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bloom {
+    animation: flower 0.8s var(--decel) both;
+  }
+  @keyframes flower {
+    from {
+      transform: scale(0.1) rotate(60deg);
+    }
+    to {
+      transform: none;
+    }
+  }
+}
+@media (min-width: 1000px) {
+  .learn .cmPaths {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .learn .cmPaths > a {
+    padding: 18px 14px;
+    gap: 4px 8px;
+  }
+  .learn .cmPaths span {
+    white-space: normal;
+  }
+}
+@media (min-width: 620px) and (max-width: 999px) {
+  .learn .cmPaths {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 850px) {
+  .garden .treePanel,
+  .sprigs {
+    grid-template-columns: 1fr;
+  }
+  .garden .sprigs a {
+    display: flex;
+    align-items: stretch;
+  }
+  .garden .sprigs img {
+    width: 30%;
+    height: auto;
+    object-fit: cover;
+  }
+  .garden .sprigs a div {
+    padding: 12px;
+  }
+  .sprigs {
+    gap: 10px;
+  }
+  .arbor {
+    width: 100%;
+    max-width: 580px;
+    margin: auto;
+  }
+  .garden .arbor button {
+    font-size: 13px;
+    padding: 7px;
+    gap: 3px;
+  }
+  .garden .arbor button span {
+    display: none;
+  }
+  .garden .cmHero > div {
+    max-width: 100%;
+  }
+}

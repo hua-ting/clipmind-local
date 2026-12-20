@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClipMind · 个人影音库</title><link rel="stylesheet" href="style.css">
+<link rel="icon" href="mark.svg">
+</head>
+<body>
+<header><div class="wrap top">
+<button class="brand" id="home"><img src="mark.svg" alt="">ClipMind</button>
+<span class="local"><i></i>本地运行</span>
+<button id="upload" class="primary"><b>＋</b> 导入媒体</button><input hidden type="file" id="file" accept=".mp4,.mp3,.m4a" multiple>
+</div></header>
+<main class="wrap">
+<section class="intro" id="intro">
+<div class="kicker">我的知识库</div>
+<h1>想回到哪段讲解？</h1>
+</section>
+<form id="search" role="search">
+<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15.2 15.2 21 21"/></svg>
+<input id="q" aria-label="跨视频搜索" maxlength="300" placeholder="搜索所有视频和播客里的内容…" autocomplete="off">
+<button type="button" id="clear" aria-label="清空搜索" hidden>×</button>
+<button class="go" type="submit">搜索 <span>↵</span></button>
+</form>
+<div id="suggestions" class="hints"><span>试试搜</span><button>缓存雪崩</button><button>如何避免重复扣款</button><button>数据库更新后怎么处理缓存</button></div>
+<div id="notice" role="status" hidden></div>
+<div id="jobs"></div>
+<section id="shelf">
+<div class="sectionHead"><h2>媒体库 <span id="total"></span></h2><div id="tabs"><button class="on" data-type="all">全部</button><button data-type="video">视频</button><button data-type="audio">音频</button></div></div>
+<div id="library" class="gallery"></div>
+</section>
+<section id="studio" hidden>
+<div class="sectionHead"><button class="back" id="return">←　返回媒体库</button><span class="dim" id="mode"></span></div>
+<div class="workbench">
+<div class="preview"><div id="screen"></div>
+<div class="info"><h2 id="name"></h2><div class="dim" id="detail"></div></div>
+<div class="sectionHead compact"><h3 id="stripTitle">画面时间轴</h3><button id="export">导出字幕 ↓</button></div>
+<div id="strip"></div>
+</div>
+<div class="panel"><div id="panelTabs"><button id="resultsTab">搜索结果</button><button id="transcriptTab">字幕</button></div>
+<div id="rows"></div></div>
+</div>
+</section>
+<footer>ClipMind <span>·</span> 文件和检索均在本机处理 <span>·</span> 支持 MP4、MP3、M4A</footer>
+</main>
+<div id="drop" hidden>松开即可导入媒体</div>
+<script src="app.js"></script>
+</body></html>

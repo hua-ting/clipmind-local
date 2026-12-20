@@ -1,0 +1,122 @@
+.ops {
+  --picture: var(--sea);
+  overflow-wrap: anywhere;
+}
+.ops .cmHero small {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+}
+.ops .cmHero button {
+  margin-top: 12px;
+}
+.ops .cmHero [role="status"]:not(:empty) {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: var(--sheet);
+  border-radius: 16px;
+  padding: 8px 18px;
+  z-index: 10;
+  font-size: 14px;
+  max-width: 90vw;
+  pointer-events: none;
+}
+.ops > .cmActions {
+  margin: 18px 0;
+}
+.opsRow,
+.opsBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.opsRow,
+.opsCost {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+.opsRow > div:first-child {
+  flex: 1 1 210px;
+  min-width: 0;
+}
+.opsBar progress {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--green);
+}
+.ledger,
+.opsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.ledger > div {
+  background: var(--mint);
+  padding: clamp(14px, 2vw, 24px);
+  border-radius: 16px;
+}
+.ledger strong {
+  display: block;
+  font: 700 clamp(24px, 3vw, 36px)/1.6 var(--display);
+  color: var(--green);
+}
+.opsGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.opsGrid + .cmPanel {
+  margin-top: 0;
+}
+.opsWeek {
+  display: flex;
+  align-items: end;
+  gap: 3px;
+  justify-content: space-between;
+  flex: 1;
+  min-height: 164px;
+}
+.opsWeek div {
+  display: grid;
+  text-align: center;
+  justify-items: center;
+  gap: 4px;
+  flex: 1;
+}
+.opsWeek i {
+  width: 65%;
+  background: var(--green);
+  border-radius: 8px 8px 1px 1px;
+}
+.opsWeek small {
+  font-size: clamp(10px, 2.9vw, 13px);
+}
+.ops .opsCost form {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 12px 0;
+}
+.ops .opsCost label {
+  display: grid;
+  flex: 1 1 115px;
+}
+@media (max-width: 760px) {
+  .ledger {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .opsGrid {
+    display: block;
+  }
+  .ops .cmActions {
+    gap: 6px;
+  }
+  .ops .cmActions button {
+    padding: 8px 10px;
+  }
+}

@@ -1,0 +1,158 @@
+.courseCommunity {
+  margin-top: 24px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: white;
+  scroll-margin-top: 24px;
+}
+.communityHeading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.communityHeading > button:not(.primary) {
+  color: var(--green);
+  font-weight: 600;
+}
+.communityEditor {
+  display: grid;
+  gap: 12px;
+  margin: 12px 0 20px;
+}
+.communityEditor label {
+  display: grid;
+  gap: 4px;
+  color: var(--muted);
+}
+.communityEditor input,
+.communityEditor select,
+.communityEditor textarea {
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font: inherit;
+  color: inherit;
+}
+.communityEditor textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+.sharedNote {
+  border-top: 1px solid var(--line);
+  padding: 16px 0 8px;
+}
+.sharedNote a {
+  color: var(--green);
+  font-weight: 600;
+}
+.sharedNote small {
+  margin-left: 12px;
+}
+.sharedNote p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.communityRevision {
+  margin: 8px 0;
+  padding: 8px 12px;
+  background: #f1f7f2;
+  border-radius: 8px;
+}
+.communityRevision small {
+  margin: 0;
+}
+.noteDiscussion {
+  padding: 8px 0;
+}
+.noteDiscussion summary {
+  cursor: pointer;
+  color: var(--green);
+  font-weight: 600;
+}
+.discussionOptions {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.helpfulNote {
+  border: 1px solid var(--line);
+  padding: 6px 11px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+.helpfulNote[aria-pressed="true"] {
+  background: var(--mint);
+  border-color: #a9cfbc;
+  color: var(--green);
+}
+.communitySort {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 9px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.linkedNote {
+  outline: 2px solid #91c5ac;
+  outline-offset: 5px;
+}
+.contributorPage .backLearn,
+.contributionCard a,
+.contributionCard span {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+}
+.contributorHeader,
+.contributionCard {
+  padding: 20px 24px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: white;
+}
+.contributionCard {
+  margin-top: 14px;
+}
+.contributionCard p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.contributionCard a {
+  color: var(--green);
+  font-weight: 600;
+}
+.externalAnchor {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+.externalAnchor > span {
+  font-weight: 600;
+}
+.externalAnchor small {
+  margin: 0;
+}
+.communityAnchorFields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 12px;
+}
+.communityAnchorFields input {
+  min-width: 0;
+  width: 100%;
+}
+.communityAnchorFields [aria-invalid="true"] {
+  border-color: #ab4e36;
+}
+.communityAnchorFields [role="alert"] {
+  grid-column: 1/-1;
+}
+@media (max-width: 620px) {
+  .communityAnchorFields {
+    grid-template-columns: 1fr;
+  }
+}
