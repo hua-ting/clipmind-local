@@ -1146,6 +1146,8 @@ async function labs() {
   await good();
   assert.equal(await loc(".formula output").textContent(), "¥46.00");
   await button("完成，下一节");
+  // The next lab reuses the E2 label. Wait for the new worksheet before editing.
+  await loc(".microLab").filter({ hasText: "补上漏掉的一行" }).waitFor();
   await input("E2 公式").fill("=SUM(C2:C4) ");
   await explain("高亮");
   await input("E2 公式").fill("=sum(C2:C5)");
@@ -1153,6 +1155,7 @@ async function labs() {
   await input("C3 金额").fill("8");
   assert.equal(await loc(".formula output").textContent(), "¥58.00");
   await button("完成，下一节");
+  await loc(".microLab").filter({ hasText: "算一算吃饭花了多少" }).waitFor();
   await input("E2 公式").fill('=SUMIF(B2:B4,"餐饮",C2:C5)');
   await explain("同一行");
   await input("E2 公式").fill('=SUMIF(B2:B5,"餐饮",C2:C5)');
